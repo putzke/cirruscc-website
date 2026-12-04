@@ -7,7 +7,7 @@
 <meta name="description" content="Cirrus Cc is purpose-built stakeholder management software for public involvement teams. Track contacts, log interactions, manage commitments, and generate PI reports.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Michroma&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
@@ -52,14 +52,23 @@ body {
 }
 
 /* ── TYPOGRAPHY ── */
-.serif { font-family: 'DM Serif Display', Georgia, serif; }
+.serif {
+  /* Headlines use the logo's typeface (brand guide: Michroma for display
+     headlines and section labels). Michroma runs wide, so headline sizes are
+     about 20% smaller than they were in DM Serif. Body text stays Inter. */
+  font-family: 'Michroma', 'DM Serif Display', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0 !important;
+  line-height: 1.25;
+}
 
 h1, h2, h3 { font-weight: 400; line-height: 1.2; }
 
 .eyebrow {
+  font-family: 'Michroma', 'Inter', sans-serif;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--sky);
 }
@@ -175,14 +184,14 @@ nav {
 }
 
 .hero-h1 {
-  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   color: var(--ink);
   margin-bottom: 1.25rem;
   letter-spacing: -0.02em;
 }
 
 .hero-h1 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--sky);
 }
 
@@ -368,7 +377,7 @@ nav {
 }
 
 .features-intro h2 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
@@ -480,7 +489,7 @@ nav {
 
 .how-intro { max-width: 500px; margin-bottom: 3.5rem; }
 .how-intro .eyebrow { color: var(--sky-mid); }
-.how-intro h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); color: white; margin-top: 0.5rem; letter-spacing: -0.02em; }
+.how-intro h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: white; margin-top: 0.5rem; letter-spacing: -0.02em; }
 
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 
@@ -564,7 +573,7 @@ nav {
 }
 
 .cta-band h2 {
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
   letter-spacing: -0.02em;
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
@@ -1514,7 +1523,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   <div class="container">
 
     <p class="eyebrow">★ Key differentiator</p>
-    <h2 id="portal-heading" class="serif" style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;color:var(--ink)">Your client sees the work — in real time</h2>
+    <h2 id="portal-heading" class="serif" style="font-size:clamp(1.3rem, 2.4vw, 1.7rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;color:var(--ink)">Your client sees the work — in real time</h2>
     <p style="color:var(--slate);font-size:16px;line-height:1.7;max-width:640px;margin-bottom:2.5rem">Every other PI tool talks to the public or to the PI team. Cirrus Cc does something no competitor offers: a live <strong>PI Client Portal</strong> that gives your DOT, city or county client a secure, read-only window into engagement activity and deliverable progress on their specific project — updated as your team works, not when you write the quarterly report.</p>
 
     <div class="portal-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
@@ -1678,7 +1687,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   <div class="container">
     <p class="eyebrow">Who it's for</p>
     <!-- ★ EDIT: Who it's for headline -->
-    <h2 id="who-heading" class="serif" style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0.5rem 0 0.75rem; letter-spacing: -0.02em;">Made for small PI teams doing real infrastructure work</h2>
+    <h2 id="who-heading" class="serif" style="font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0.5rem 0 0.75rem; letter-spacing: -0.02em;">Made for small PI teams doing real infrastructure work</h2>
     <p style="color: var(--slate); max-width: 560px;">Cirrus Cc is designed for firms that manage public involvement for transportation, utility, and municipal projects — and need a tool that speaks their language.</p>
 
     <!-- ★ EDIT: Target audience cards -->
@@ -1739,7 +1748,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   <div class="container">
     <div class="snapshots-intro">
       <p class="eyebrow">Built for the way PI teams work</p>
-      <h2 id="snapshots-heading" class="serif" style="font-size:clamp(1.6rem,3vw,2.1rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;">Track, organize, analyze, deliver — in one place</h2>
+      <h2 id="snapshots-heading" class="serif" style="font-size:clamp(1.3rem, 2.4vw, 1.7rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;">Track, organize, analyze, deliver — in one place</h2>
       <p style="color:var(--slate)">Every screen was designed around a real PI workflow — from first stakeholder contact to FHWA-ready report.</p>
     </div>
 
@@ -1914,7 +1923,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   <div class="container brand-story-inner">
 
     <p class="eyebrow" style="text-align:center">The name behind the name</p>
-    <h2 id="brand-story-heading" class="serif" style="text-align:center;margin-bottom:2.5rem">Every layer means something</h2>
+    <h2 id="brand-story-heading" class="serif" style="text-align:center;margin-bottom:2.5rem;font-size:clamp(1.3rem, 2.4vw, 1.7rem)">Every layer means something</h2>
 
     <div class="brand-story-grid">
 
@@ -2000,7 +2009,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 <section class="section founder-section" id="founder" aria-labelledby="founder-heading" style="background:var(--sky-light)">
   <div class="container">
     <p class="eyebrow">Meet the founder</p>
-    <h2 id="founder-heading" class="serif" style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0.5rem 0 1.5rem; letter-spacing: -0.02em;">A career built on telling complex stories simply</h2>
+    <h2 id="founder-heading" class="serif" style="font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0.5rem 0 1.5rem; letter-spacing: -0.02em;">A career built on telling complex stories simply</h2>
 
     <div class="founder-grid" style="display:grid;grid-template-columns:280px 1fr;gap:3rem;align-items:start;margin-top:1.5rem">
       <div class="founder-photo-wrap" style="position:relative">
