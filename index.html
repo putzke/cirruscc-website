@@ -1188,7 +1188,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <a href="#client-portal" class="nav-link">Client Portal</a>
       <a href="#founder" class="nav-link">Meet the founder</a>
     </div>
-    <a href="mailto:info@cirruscc.com?subject=Request%20a%20Cirrus%20Cc%20Demo" class="nav-cta">Request early access</a>
+    <a href="#beta" class="nav-cta">Apply for the beta</a>
   </div>
 </nav>
 
@@ -1199,9 +1199,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
       <!-- Left: copy -->
       <div class="hero-left">
-        <div class="hero-tag" aria-label="Status: Early access open">
+        <div class="hero-tag">
           <span class="hero-tag-dot" aria-hidden="true"></span>
-          Early access now open
+          Beta open to PI teams with a live project
         </div>
 
         <!-- ★ EDIT: Main headline -->
@@ -1214,11 +1214,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
           Cirrus Cc is the only stakeholder management platform purpose-built for U.S. transportation PI teams — with a live PI Client Portal that gives your DOT or municipal client real-time visibility into engagement activity on their project. NEPA compliance, AI report drafting, and a complete PI workflow, without spreadsheets or enterprise procurement cycles.
         </p>
 
-        <form class="hero-form" id="hero-form" onsubmit="handleSignup(event, 'hero-form')">
-          <input type="email" placeholder="your@email.com" required aria-label="Email address">
-          <button type="submit" class="btn-primary">Request access</button>
+        <form class="hero-form beta-form" id="hero-form" data-source="Hero">
+          <input type="email" name="email" placeholder="your@email.com" required aria-label="Work email">
+          <button type="submit" class="btn-primary">Apply for the beta</button>
         </form>
-        <p class="hero-note">No commitment. We'll reach out when early access opens.</p>
+        <p class="hero-note beta-status" aria-live="polite">No commitment. We reply within one business day.</p>
       </div>
 
       <!-- Right: app preview -->
@@ -2034,16 +2034,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   </div>
 </section>
 
-<!-- ══ EARLY ACCESS CTA ═════════════════════════════════════════ -->
-<section class="cta-band" id="early-access" aria-labelledby="cta-heading">
-  <p class="eyebrow">Early access</p>
+<!-- ══ BETA CTA ═════════════════════════════════════════ -->
+<section class="cta-band" id="beta" aria-labelledby="cta-heading">
+  <p class="eyebrow">Beta</p>
   <!-- ★ EDIT: CTA section headline and supporting copy -->
-  <h2 id="cta-heading" class="serif">Be among the first to use it</h2>
-  <p>Cirrus Cc is in active development. Early access users will shape the product — and receive founding member pricing when we launch.</p>
+  <h2 id="cta-heading" class="serif">Run the beta on a real project</h2>
+  <p>Cirrus Cc is in beta and open to PI teams who will use it on a live project. Beta teams shape the product and receive founding member pricing when we launch.</p>
 
   <div class="cta-mailto-wrap">
-    <a href="mailto:info@cirruscc.com?subject=Request%20a%20Cirrus%20Cc%20Demo" class="btn-primary cta-mailto-btn">Request a demo &rarr;</a>
-    <p class="cta-note">Send us an email — we'll get back to you within one business day.</p>
+    <form class="hero-form beta-form" id="cta-form" data-source="Beta section" style="max-width:460px;margin:0 auto">
+      <input type="email" name="email" placeholder="your@email.com" required aria-label="Work email">
+      <button type="submit" class="btn-primary">Apply for the beta</button>
+    </form>
+    <p class="cta-note beta-status" aria-live="polite">We reply within one business day.</p>
   </div>
 </section>
 
@@ -2062,31 +2065,61 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 <script>
 /* ============================================================
-   FORM HANDLER
-   Replace the alert() below with your actual email capture
-   service (Formspree, Mailchimp, etc.) when ready.
+   BETA SIGN-UP FORMS (every <form class="beta-form">)
+   ★ EDIT: paste a Formspree form URL into FORM_ENDPOINT, e.g.
+     'https://formspree.io/f/abcdwxyz', and applications arrive in
+     your inbox with no email app involved. Left empty, the form
+     opens the visitor's email app with the application written
+     out to info@cirruscc.com, and they press Send.
    ============================================================ */
-function handleSignup(e, formId) {
-  e.preventDefault();
-  const form = document.getElementById(formId);
-  const email = form.querySelector('input[type="email"]').value;
+var FORM_ENDPOINT = '';
+var FORM_TO = 'info@cirruscc.com';
 
-  /* ★ EDIT: Replace this block with your email capture service */
-  /* Example Formspree:
-     fetch('https://formspree.io/f/YOUR_FORM_ID', {
-       method: 'POST',
-       headers: { 'Content-Type': 'application/json' },
-       body: JSON.stringify({ email })
-     });
-  */
-
-  /* Placeholder confirmation */
-  const btn = form.querySelector('button');
-  btn.textContent = '✓ You\'re on the list';
-  btn.style.background = '#3B6D11';
-  btn.disabled = true;
-  form.querySelector('input').disabled = true;
-}
+(function () {
+  function fields(form) {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name && el.value.trim()) out[el.name] = el.value.trim();
+    });
+    out.source = form.getAttribute('data-source') || 'Website';
+    return out;
+  }
+  function label(k) { return k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' '); }
+  function viaEmail(data) {
+    var body = Object.keys(data).map(function (k) { return label(k) + ': ' + data[k]; }).join('\n');
+    window.location.href = 'mailto:' + FORM_TO +
+      '?subject=' + encodeURIComponent('Cirrus Cc beta application' + (data.firm ? ' — ' + data.firm : '')) +
+      '&body=' + encodeURIComponent('I would like to apply for the Cirrus Cc beta.\n\n' + body);
+  }
+  function done(form, msg) {
+    var status = form.parentNode.querySelector('.beta-status');
+    if (status) status.textContent = msg;
+  }
+  document.querySelectorAll('form.beta-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = fields(form);
+      var btn = form.querySelector('button[type="submit"]');
+      if (!FORM_ENDPOINT) {
+        viaEmail(data);
+        done(form, 'Your email app should open with your application written out. Press Send to finish. If nothing opened, write to ' + FORM_TO + '.');
+        return;
+      }
+      btn.disabled = true;
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          btn.textContent = '✓ Application sent';
+          done(form, 'Thank you. We reply within one business day.');
+        })
+        .catch(function () {
+          btn.disabled = false;
+          viaEmail(data);
+          done(form, 'We could not send that from the page, so your email app should open with it instead. Press Send to finish, or write to ' + FORM_TO + '.');
+        });
+    });
+  });
+})();
 </script>
 
 <!-- ── LIGHTBOX OVERLAY ─────────────────────────────────────── -->
