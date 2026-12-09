@@ -3,1165 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cirrus Cc — Public Involvement Software for PI Teams</title>
-<meta name="description" content="Cirrus Cc is purpose-built stakeholder management software for public involvement teams. Track contacts, log interactions, manage commitments, and generate PI reports.">
+<title>Cirrus Cc — Public involvement software your client can see</title>
+<meta name="description" content="Cirrus Cc gives public involvement consultants a live client portal: task progress, commitments, issues and reports your agency client can open any day, built from the PI workflow your team already runs. Beta open to PI teams with a live project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Michroma&display=swap" rel="stylesheet">
 
-<style>
-/* ============================================================
-   CIRRUS Cc — Landing Page
-   Easy edit guide:
-   - Brand colors: change --ink, --sky, --mist below
-   - Hero headline: look for <h1 class="hero-h1">
-   - Feature cards: look for <div class="feat-card">, grouped in tab panels
-     (<div class="feat-panel">); tabs are the <button class="feat-tab"> row
-   - CTA email form: look for <div class="cta-band">
-   - Footer links: look for <footer>
-   ============================================================ */
+<link rel="stylesheet" href="site.css">
 
-:root {
-  --ink:       #0D1B2A;   /* primary dark text */
-  --slate:     #3D5166;   /* secondary text */
-  --fog:       #7A8FA3;   /* muted text */
-  --rule:      #D8E3EC;   /* borders/dividers */
-  --surface:   #F4F8FB;   /* light bg panels */
-  --white:     #FFFFFF;
-  --sky:       #1A6FAE;   /* primary brand blue */
-  --sky-light: #E6F1FA;   /* blue tint bg */
-  --sky-mid:   #B8D6EF;   /* blue accent mid */
-  --amber:     #C47B0A;   /* warm accent */
-  --amber-bg:  #FDF3E1;
-  --radius:    6px;
-  --radius-lg: 12px;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink);
-  background: var(--white);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden; /* prevent any element wider than viewport from causing a horizontal scrollbar */
-}
-
-/* ── TYPOGRAPHY ── */
-.serif {
-  /* Headlines use the logo's typeface (brand guide: Michroma for display
-     headlines and section labels). Michroma runs wide, so headline sizes are
-     about 20% smaller than they were in DM Serif. Body text stays Inter. */
-  font-family: 'Michroma', 'DM Serif Display', sans-serif;
-  font-weight: 400;
-  letter-spacing: 0 !important;
-  line-height: 1.25;
-}
-
-h1, h2, h3 { font-weight: 400; line-height: 1.2; }
-
-.eyebrow {
-  font-family: 'Michroma', 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sky);
-}
-
-/* ── LAYOUT ── */
-.container { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
-.section { padding: 5rem 0; }
-.section-sm { padding: 3.5rem 0; }
-
-/* ── NAV ── */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-}
-
-.nav-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.nav-logomark {
-  width: 30px;
-  height: 30px;
-  background: var(--sky);
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-logomark svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-.nav-brand {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.nav-product { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-.nav-company { font-size: 10px; color: var(--fog); font-weight: 400; }
-
-.nav-cta {
-  background: var(--sky);
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: var(--radius);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.15s;
-}
-
-.nav-cta:hover { background: #155d96; }
-
-/* ── HERO ── */
-.hero {
-  padding: 2.5rem 0 2.5rem;
-  border-bottom: 1px solid var(--rule);
-  overflow: hidden;
-  position: relative;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--sky-light);
-  color: var(--sky);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 5px 12px;
-  border-radius: 20px;
-  margin-bottom: 1.5rem;
-}
-
-.hero-tag-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--sky);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.hero-h1 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  color: var(--ink);
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
-.hero-h1 em {
-  font-style: normal;
-  color: var(--sky);
-}
-
-.hero-sub {
-  font-size: 17px;
-  color: var(--slate);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  max-width: 480px;
-}
-
-.hero-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 0.75rem;
-  max-width: 420px;
-}
-
-.hero-form input[type="email"] {
-  flex: 1;
-  height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid var(--rule);
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--ink);
-  background: var(--white);
-  transition: border-color 0.15s;
-  outline: none;
-}
-
-.hero-form input[type="email"]:focus { border-color: var(--sky); }
-.hero-form input[type="email"]::placeholder { color: var(--fog); }
-
-.btn-primary {
-  height: 44px;
-  padding: 0 20px;
-  background: var(--sky);
-  color: white;
-  border: none;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-
-.btn-primary:hover { background: #155d96; }
-
-.hero-note { font-size: 12px; color: var(--fog); }
-
-/* Hero visual — app preview mockup */
-.hero-visual {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 4px 24px rgba(13,27,42,0.08);
-}
-
-.app-bar {
-  background: #0D1B2A;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.app-bar-dots { display: flex; gap: 5px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; }
-.dot-r { background: #E24B4A; }
-.dot-y { background: #EF9F27; }
-.dot-g { background: #639922; }
-
-.app-bar-title { font-size: 12px; color: rgba(255,255,255,0.5); flex: 1; text-align: center; }
-
-.app-body { padding: 16px; }
-
-.app-project-header {
-  background: white;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.app-proj-name { font-size: 13px; font-weight: 600; color: var(--ink); }
-.app-proj-sub { font-size: 11px; color: var(--fog); margin-top: 1px; }
-
-.app-badge {
-  font-size: 10px;
-  padding: 3px 8px;
-  border-radius: 20px;
-  font-weight: 500;
-}
-
-.badge-active { background: #EAF3DE; color: #3B6D11; }
-.badge-amber  { background: var(--amber-bg); color: var(--amber); }
-.badge-blue   { background: var(--sky-light); color: var(--sky); }
-
-.app-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.app-stat {
-  background: white;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  text-align: center;
-}
-
-.app-stat-num { font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1; }
-.app-stat-lbl { font-size: 10px; color: var(--fog); margin-top: 3px; }
-
-.app-interactions { background: white; border: 1px solid var(--rule); border-radius: var(--radius); }
-.app-int-header { padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 11px; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; }
-
-.app-int-row {
-  padding: 9px 14px;
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.app-int-row:last-child { border-bottom: none; }
-
-.app-avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  font-weight: 600;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.av-blue  { background: var(--sky-light); color: var(--sky); }
-.av-green { background: #EAF3DE; color: #3B6D11; }
-.av-amber { background: var(--amber-bg); color: var(--amber); }
-
-.app-int-name { font-size: 12px; font-weight: 500; color: var(--ink); }
-.app-int-note { font-size: 11px; color: var(--fog); margin-top: 1px; }
-.app-int-meta { font-size: 10px; color: var(--fog); margin-left: auto; white-space: nowrap; padding-top: 2px; }
-
-/* ── LOGOS / SOCIAL PROOF ── */
-.proof-band {
-  background: var(--surface);
-  border-bottom: 1px solid var(--rule);
-  padding: 1.75rem 0;
-  text-align: center;
-}
-
-.proof-label { font-size: 12px; color: var(--fog); margin-bottom: 1rem; letter-spacing: 0.04em; }
-
-.proof-list {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2.5rem;
-  flex-wrap: wrap;
-}
-
-.proof-item { font-size: 13px; font-weight: 500; color: var(--slate); opacity: 0.7; }
-
-/* ── FEATURES ── */
-.features-intro {
-  max-width: 560px;
-  margin-bottom: 3rem;
-}
-
-.features-intro h2 {
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  margin-top: 0.5rem;
-  margin-bottom: 0.75rem;
-  letter-spacing: -0.02em;
-}
-
-.features-intro p { color: var(--slate); font-size: 16px; }
-
-/* Feature tabs: a row of group tabs, one panel shown at a time.
-   Without JavaScript every panel shows, stacked. */
-.feat-tablist {
-  display: flex;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 2rem;
-  flex-wrap: wrap; /* wide screens: a long tab drops to a second row rather than hiding */
-}
-@media (max-width: 800px) {
-  .feat-tablist { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } /* narrow: swipe sideways */
-}
-.feat-tab {
-  appearance: none;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  padding: 0.75rem 0.65rem;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--slate);
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.feat-tab:hover { color: var(--ink); }
-.feat-tab[aria-selected="true"] { color: var(--sky); border-bottom-color: var(--sky); font-weight: 600; }
-.feat-tab:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; border-radius: var(--radius) var(--radius) 0 0; }
-.feat-tab-count {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--slate);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 20px;
-  padding: 0 7px;
-  line-height: 1.5;
-}
-.feat-tab[aria-selected="true"] .feat-tab-count { background: var(--sky-light); border-color: var(--sky-mid); color: var(--sky); }
-.feat-tab-new {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: white;
-  background: var(--sky);
-  border-radius: 20px;
-  padding: 1px 6px;
-}
-
-.feat-panel {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-.feat-panel + .feat-panel { margin-top: 3rem; } /* no-JS: stacked */
-.js-tabs .feat-panel + .feat-panel { margin-top: 0; }
-.js-tabs .feat-panel[hidden] { display: none; }
-.feat-panel:focus-visible { outline: 2px solid var(--sky); outline-offset: 6px; border-radius: var(--radius); }
-.feat-panel-title { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
-.feat-panel-desc { font-size: 14px; color: var(--slate); line-height: 1.6; }
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-/* An odd card out at the end takes the full row instead of leaving a hole */
-.features-grid > .feat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-.feat-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-}
-
-.feat-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--sky-light);
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-
-.feat-icon svg { width: 20px; height: 20px; stroke: var(--sky); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-
-.feat-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
-.feat-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
-
-/* ── HOW IT WORKS ── */
-.how-section { background: var(--ink); color: white; }
-
-.how-inner { max-width: 1040px; margin: 0 auto; padding: 5rem 2rem; }
-
-.how-intro { max-width: 500px; margin-bottom: 3.5rem; }
-.how-intro .eyebrow { color: var(--sky-mid); }
-.how-intro h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: white; margin-top: 0.5rem; letter-spacing: -0.02em; }
-
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-
-.step-num {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--sky-mid);
-  margin-bottom: 0.75rem;
-}
-
-.step-title { font-size: 15px; font-weight: 600; color: white; margin-bottom: 0.5rem; }
-.step-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; }
-
-.step-connector {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-/* ── WHO IT'S FOR ── */
-.who-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-}
-
-.who-card {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem 1.5rem;
-}
-
-.who-icon {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.who-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
-.who-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
-
-/* ── ACRONYM CALLOUT ── */
-.acronym-band {
-  background: var(--sky-light);
-  border-top: 1px solid var(--sky-mid);
-  border-bottom: 1px solid var(--sky-mid);
-  padding: 3rem 0;
-}
-
-.acronym-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0;
-  text-align: center;
-}
-
-.acronym-letter {
-  padding: 1rem 0.5rem;
-  border-right: 1px solid var(--sky-mid);
-}
-
-.acronym-letter:last-child { border-right: none; }
-
-.a-letter {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 2.5rem;
-  color: var(--sky);
-  line-height: 1;
-  margin-bottom: 0.4rem;
-}
-
-.a-word { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
-.a-desc { font-size: 11px; color: var(--fog); }
-
-/* ── CTA BAND ── */
-.cta-band {
-  text-align: center;
-  padding: 6rem 2rem;
-  border-top: 1px solid var(--rule);
-}
-
-.cta-band h2 {
-  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
-  letter-spacing: -0.02em;
-  margin-top: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.cta-band p {
-  font-size: 16px;
-  color: var(--slate);
-  max-width: 480px;
-  margin: 0 auto 2rem;
-}
-
-.cta-form {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  max-width: 420px;
-  margin: 0 auto 0.75rem;
-}
-
-.cta-form input[type="email"] {
-  flex: 1;
-  height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid var(--rule);
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.cta-form input[type="email"]:focus { border-color: var(--sky); }
-.cta-form input[type="email"]::placeholder { color: var(--fog); }
-.cta-note { font-size: 12px; color: var(--fog); }
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--rule);
-  padding: 2rem 0;
-}
-
-.footer-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-left { font-size: 12px; color: var(--fog); }
-.footer-right { display: flex; gap: 1.5rem; }
-.footer-right a { font-size: 12px; color: var(--fog); text-decoration: none; }
-.footer-right a:hover { color: var(--sky); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 800px) {
-  /* Nav */
-  .nav-inner { height: 64px; padding: 0 1.25rem; }
-
-  /* Hero */
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { display: none; }
-
-  /* Features — lead text above the cards */
-  .feat-panel { grid-template-columns: 1fr; gap: 1.25rem; }
-
-  /* How it works */
-  .steps { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-
-  /* Who it's for */
-  .who-grid { grid-template-columns: 1fr 1fr; }
-
-  /* COMPASS acronym — 7 cols → 4 cols at tablet */
-  .acronym-grid { grid-template-columns: repeat(4, 1fr); }
-  .acronym-grid .acronym-letter { border-right: 1px solid var(--sky-mid); }
-  .acronym-grid .acronym-letter:nth-child(4),
-  .acronym-grid .acronym-letter:nth-child(8) { border-right: none; }
-  .acronym-grid .acronym-letter:last-child { border-right: none; }
-
-  /* Client portal section — stack below text on mid screens */
-  .portal-grid { grid-template-columns: 1fr !important; }
-
-  /* Carousel — stack on tablet */
-  .snap-slide { flex-direction: column; gap: 1rem; }
-  .snap-slide-frame { flex: none; width: 100%; }
-  .snap-slide-meta {
-    flex: none; width: 100%; padding-top: 0;
-    display: flex; flex-direction: column;
-  }
-  /* On mobile: pull nav + dots up, right after the label */
-  .snap-slide-meta .snap-nav { order: 2; margin-top: 0.75rem; }
-  .snap-slide-meta .snap-dots { order: 3; margin-top: 0.5rem; }
-  .snap-slide-meta .snap-label { order: 1; }
-  .snap-slide-meta .snap-caption { order: 4; margin-top: 0.75rem; }
-  .snap-caption { font-size: 13px; }
-  .snap-caption strong { font-size: 0.9rem; }
-}
-
-@media (max-width: 540px) {
-  /* Nav */
-  .nav-inner { height: 56px; padding: 0 1rem; }
-  .nav-cta { padding: 7px 14px; font-size: 12px; }
-
-  /* Container breathing room */
-  .container { padding: 0 1rem; }
-  .section { padding: 3rem 0; }
-  .section-sm { padding: 2rem 0; }
-
-  /* Hero */
-  .hero-form, .cta-form { flex-direction: column; }
-
-  /* Features — single col on phone; tabs scroll sideways */
-  .features-grid { grid-template-columns: 1fr; }
-  .feat-tab { padding: 0.65rem 0.75rem; font-size: 13px; }
-
-  /* How it works */
-  .steps { grid-template-columns: 1fr; }
-
-  /* Who it's for */
-  .who-grid { grid-template-columns: 1fr; }
-
-  /* COMPASS acronym — 3 col on phone (7 items → 3+3+1) */
-  .acronym-grid { grid-template-columns: repeat(7, 1fr); }
-  .acronym-letter { padding: 0.75rem 0.2rem; }
-  .a-letter { font-size: 1.4rem; }
-  .a-word { font-size: 9px; }
-
-  /* Proof list */
-  .proof-list { gap: 1rem; }
-
-  /* Brand story */
-  .brand-story-grid { grid-template-columns: 1fr !important; }
-  .brand-card-wide { grid-column: 1 !important; }
-
-  /* Footer */
-  .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-}
-
-/* ── ACCESSIBILITY ── */
-@media (prefers-reduced-motion: reduce) {
-  .hero-tag-dot { animation: none; }
-  html { scroll-behavior: auto; }
-}
-
-a:focus-visible, button:focus-visible, input:focus-visible {
-  outline: 2px solid var(--sky);
-  outline-offset: 2px;
-}
-
-/* ── LOGO ANIMATION ── */
-@keyframes logoFadeSlide {
-  0%   { opacity: 0; transform: translateY(-10px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-@keyframes logoShimmer {
-  0%   { filter: drop-shadow(0 0 0px rgba(26,111,174,0)); }
-  40%  { filter: drop-shadow(0 6px 18px rgba(26,111,174,0.25)); }
-  100% { filter: drop-shadow(0 2px 8px rgba(26,111,174,0.10)); }
-}
-.nav-logo-img {
-  height: 70px;
-  width: auto;
-  display: block;
-  opacity: 0;
-  animation:
-    logoFadeSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-  will-change: transform, opacity;
-}
-.nav-logo svg {
-  height: 70px;
-  width: auto;
-  display: block;
-  opacity: 0;
-  animation: logoFadeSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-}
-.nav-logo-img:hover {
-  filter: drop-shadow(0 4px 12px rgba(26,111,174,0.20));
-  transition: filter 0.3s ease;
-}
-
-/* Founder section — mobile stack */
-@media (max-width: 720px) {
-  .founder-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
-  .founder-photo-wrap { max-width: 280px; margin: 0 auto; }
-}
-
-/* Nav links — section anchors */
-.nav-link {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-.nav-link:hover { color: var(--sky); }
-
-/* Smooth scroll for anchor links */
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-
-/* Hide nav links on mobile — keep CTA visible */
-@media (max-width: 760px) {
-  .nav-links { display: none !important; }
-}
-@media (max-width: 540px) {
-  .nav-logo svg { height: 44px; }
-}
-
-/* Coming soon feature cards */
-.feat-card--coming {
-  opacity: 0.82;
-  border-style: dashed;
-}
-/* Highlighted / flagship feature card */
-.feat-card--highlight {
-  border: 2px solid var(--sky);
-  background: linear-gradient(135deg, rgba(26,111,174,0.10) 0%, rgba(26,111,174,0.04) 100%);
-  position: relative;
-}
-.feat-card--highlight::before {
-  content: '★ KEY DIFFERENTIATOR';
-  position: absolute;
-  top: -10px;
-  left: 16px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--sky);
-  background: var(--surface);
-  padding: 0 6px;
-}
-/* Highlighted step */
-.step--highlight {
-  border: 2px solid var(--sky);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, rgba(26,111,174,0.08) 0%, transparent 100%);
-  grid-column: 1 / -1;
-}
-.step--highlight .step-num {
-  color: var(--sky);
-}
-.feat-badge {
-  font-size: 9px;
-  background: var(--sky);
-  color: white;
-  padding: 2px 6px;
-  border-radius: 20px;
-  vertical-align: middle;
-  margin-left: 5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  display: inline-block;
-  white-space: nowrap;
-  line-height: 1.4;
-}
-.feat-badge--new {
-  background: var(--sky);
-  animation: pulse-badge 2s ease-in-out infinite;
-}
-.feat-badge--soon {
-  background: #2a7d4f;
-}
-@keyframes pulse-badge {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-/* ── Brand Story Section ─────────────────────────────── */
-.brand-story-section {
-  padding: 5rem 0 4rem;
-  background: var(--paper);
-}
-.brand-story-inner {
-  max-width: 1100px;
-}
-.brand-story-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-.brand-card {
-  background: #fff;
-  border: 1px solid rgba(31,122,156,0.12);
-  border-radius: 12px;
-  padding: 1.75rem 1.75rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  transition: box-shadow 0.2s;
-}
-.brand-card:hover {
-  box-shadow: 0 4px 20px rgba(31,122,156,0.12);
-}
-.brand-card-wide {
-  grid-column: 1 / -1;
-}
-.brand-card-icon {
-  width: 56px;
-  height: 40px;
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-}
-.brand-card-icon svg {
-  width: 100%;
-  height: 100%;
-}
-.brand-card-title {
-  font-family: var(--font-display, 'Michroma', sans-serif);
-  font-size: 1.05rem;
-  color: var(--cc-ink, #141A24);
-  margin: 0;
-  letter-spacing: 0.02em;
-}
-.brand-card-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--cc-sky, #35A6C9);
-  margin: 0 0 0.5rem;
-}
-.brand-card-body {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--text-muted, #5A6573);
-  margin: 0;
-}
-.cta-mailto-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-.cta-mailto-btn {
-  display: inline-block;
-  font-size: 1.05rem;
-  padding: 0.9rem 2.2rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-}
-@media (max-width: 700px) {
-  .brand-story-grid {
-    grid-template-columns: 1fr;
-  }
-  .brand-card-wide {
-    grid-column: 1;
-  }
-}
-
-/* ── LIGHTBOX ─────────────────────────────────────────────────── */
-.lb-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  background: rgba(13,27,42,0.88);
-  backdrop-filter: blur(4px);
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  cursor: zoom-out;
-}
-.lb-overlay.is-open {
-  display: flex;
-}
-.lb-overlay img {
-  max-width: 100%;
-  max-height: 90vh;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 8px 64px rgba(0,0,0,0.5);
-  cursor: default;
-  object-fit: contain;
-}
-.lb-close {
-  position: fixed;
-  top: 1.25rem;
-  right: 1.5rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-  border: none;
-  color: #fff;
-  font-size: 20px;
-  line-height: 36px;
-  text-align: center;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-}
-.lb-close:hover { background: rgba(255,255,255,0.24); }
-/* Make snap frames feel clickable */
-.snap-trigger {
-  cursor: zoom-in;
-  display: block;
-}
-.snap-trigger:hover .snap-frame {
-  box-shadow: 0 4px 16px rgba(13,27,42,0.14), 0 12px 48px rgba(13,27,42,0.18);
-  transition: box-shadow 0.2s;
-}
-
-/* ── APP SNAPSHOTS CAROUSEL ───────────────────────────────────── */
-.snapshots-section {
-  background: #fff;
-  border-top: 1px solid var(--rule);
-}
-.snapshots-intro {
-  max-width: 600px;
-  margin-bottom: 2rem;
-}
-/* Carousel wrapper */
-.snap-carousel {
-  position: relative;
-}
-/* Slide track — only one slide visible at a time */
-.snap-track {
-  position: relative;
-  min-height: 1px; /* collapses if all children are absolute */
-}
-.snap-slide {
-  display: none;
-  flex-direction: row;
-  gap: 2.5rem;
-  align-items: flex-start;
-}
-.snap-slide.is-active {
-  display: flex;
-}
-/* Left col: frame */
-.snap-slide-frame {
-  flex: 1 1 58%;
-  min-width: 0;
-}
-/* Right col: label + caption + nav */
-.snap-slide-meta {
-  flex: 0 0 34%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 0.5rem;
-}
-.snap-label {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sky);
-  background: var(--sky-light);
-  border: 1px solid var(--sky-mid);
-  border-radius: 20px;
-  padding: 3px 10px;
-  margin-bottom: 0.8rem;
-}
-.snap-caption {
-  font-size: 14px;
-  color: var(--slate);
-  line-height: 1.6;
-}
-.snap-caption strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-/* Prev / Next arrows */
-.snap-nav {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-.snap-nav button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid var(--sky-mid);
-  background: #fff;
-  color: var(--ink);
-  font-size: 16px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s, border-color 0.15s;
-}
-.snap-nav button:hover {
-  background: var(--sky-light);
-  border-color: var(--sky);
-}
-.snap-nav button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-/* Dot indicators */
-.snap-dots {
-  display: flex;
-  gap: 6px;
-  margin-top: 1rem;
-}
-.snap-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sky-mid);
-  transition: background 0.2s, transform 0.2s;
-}
-.snap-dot.is-active {
-  background: var(--sky);
-  transform: scale(1.25);
-}
-/* Browser-chrome frame wrapper */
-.snap-frame {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(13,27,42,0.07), 0 8px 32px rgba(13,27,42,0.10);
-  border: 1px solid var(--rule);
-  background: #f0f2f5;
-  position: relative;
-}
-/* Simulated browser bar — desktop frames only */
-.snap-frame:not(.snap-frame--mobile)::before {
-  content: '';
-  display: block;
-  height: 28px;
-  background: #e8eaed;
-  border-bottom: 1px solid #d0d3d8;
-}
-/* Traffic lights — desktop frames only */
-.snap-frame:not(.snap-frame--mobile)::after {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 12px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fc615d;
-  box-shadow: 16px 0 0 #fdbc40, 32px 0 0 #34c749;
-}
-/* Image area — desktop 16:10 */
-.snap-img-wrap {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f4f2ed;
-  position: relative;
-}
-.snap-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-  display: block;
-}
-/* Mobile frame — portrait, no browser chrome */
-.snap-frame--mobile {
-  width: min(200px, 48%);
-  border-radius: 24px;
-  margin: 0 auto;
-}
-.snap-img-wrap--mobile {
-  aspect-ratio: 9 / 19.5;
-  border-radius: 0;
-}
-/* Mobile frame narrower on small phones */
-@media (max-width: 480px) {
-  .snap-frame--mobile {
-    width: min(180px, 55%);
-  }
-}
-
-</style>
 </head>
 <body>
 
@@ -1182,15 +31,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 <path d="M141.36 82.28Q140.9 82.28 140.36 82.26Q139.82 82.24 139.3 82.2Q138.79 82.15 138.37 82.12V81.41Q138.81 81.45 139.31 81.49Q139.82 81.53 140.29 81.54Q140.77 81.56 141.12 81.56Q141.78 81.56 142.2 81.51Q142.62 81.46 142.94 81.29Q143.16 81.16 143.26 80.94Q143.36 80.72 143.39 80.44Q143.41 80.15 143.41 79.83Q143.41 79.34 143.39 79.03Q143.36 78.73 143.24 78.58Q143.11 78.42 142.84 78.34Q142.56 78.27 142.07 78.22L139.85 77.98Q139.25 77.92 138.9 77.74Q138.55 77.56 138.38 77.29Q138.21 77.01 138.16 76.63Q138.12 76.25 138.12 75.78Q138.12 75.02 138.31 74.56Q138.51 74.09 138.89 73.85Q139.28 73.6 139.85 73.51Q140.42 73.42 141.18 73.42Q141.65 73.42 142.15 73.45Q142.65 73.47 143.08 73.51Q143.52 73.55 143.79 73.61V74.29Q143.45 74.24 143.02 74.21Q142.58 74.18 142.14 74.16Q141.69 74.14 141.3 74.14Q140.56 74.14 140.1 74.21Q139.64 74.28 139.38 74.47Q139.07 74.64 139 74.98Q138.92 75.32 138.92 75.78Q138.92 76.32 139 76.61Q139.07 76.91 139.32 77.03Q139.57 77.16 140.07 77.21L142.21 77.45Q142.7 77.49 143.07 77.57Q143.45 77.65 143.7 77.83Q143.96 78.02 144.08 78.39Q144.14 78.56 144.18 78.76Q144.21 78.96 144.22 79.21Q144.23 79.46 144.23 79.76Q144.23 80.47 144.1 80.93Q143.97 81.4 143.72 81.67Q143.46 81.94 143.11 82.07Q142.75 82.21 142.31 82.24Q141.88 82.28 141.36 82.28ZM153.44 82.18V74.25H150.62V73.52H157.06V74.25H154.24V82.18ZM161.89 82.18 165.3 73.52H166.26L169.65 82.18H168.81L167.8 79.63H163.71L162.72 82.18ZM163.98 78.91H167.54L165.79 74.43H165.73ZM176.43 82.18V73.52H177.24V77.42H179.07L182.14 73.52H183.05L179.73 77.75L183.09 82.18H182.14L179.07 78.14H177.24V82.18ZM189.86 82.18V73.52H195.37V74.24H190.67V77.45H194.78V78.17H190.67V81.46H195.37V82.18ZM202.46 82.18V73.52H203.26V77.45H208.22V73.52H209.02V82.18H208.22V78.17H203.26V82.18ZM219.91 82.28Q218.92 82.28 218.27 82.18Q217.62 82.08 217.25 81.82Q216.87 81.55 216.69 81.05Q216.52 80.56 216.47 79.78Q216.42 79 216.42 77.85Q216.42 76.71 216.47 75.93Q216.52 75.15 216.69 74.65Q216.87 74.15 217.25 73.89Q217.62 73.63 218.27 73.52Q218.92 73.42 219.91 73.42Q220.91 73.42 221.56 73.52Q222.2 73.63 222.58 73.89Q222.96 74.15 223.13 74.65Q223.31 75.15 223.36 75.93Q223.41 76.71 223.41 77.85Q223.41 79 223.36 79.78Q223.31 80.56 223.13 81.05Q222.96 81.55 222.58 81.82Q222.2 82.08 221.56 82.18Q220.91 82.28 219.91 82.28ZM219.91 81.56Q220.67 81.56 221.16 81.53Q221.65 81.49 221.94 81.31Q222.23 81.14 222.38 80.74Q222.53 80.34 222.57 79.65Q222.61 78.95 222.61 77.85Q222.61 76.76 222.57 76.06Q222.53 75.36 222.38 74.97Q222.23 74.57 221.94 74.39Q221.65 74.22 221.16 74.18Q220.67 74.14 219.91 74.14Q219.17 74.14 218.68 74.18Q218.19 74.22 217.89 74.39Q217.6 74.57 217.45 74.97Q217.31 75.36 217.27 76.06Q217.22 76.76 217.22 77.85Q217.22 78.95 217.27 79.65Q217.31 80.34 217.45 80.74Q217.6 81.14 217.89 81.31Q218.19 81.49 218.68 81.53Q219.17 81.56 219.91 81.56ZM230.82 82.18V73.52H231.62V81.45H235.83V82.18ZM242.6 82.18V73.52H245.28Q246.33 73.52 246.99 73.62Q247.66 73.71 248.05 73.97Q248.44 74.23 248.63 74.71Q248.82 75.2 248.87 75.96Q248.92 76.72 248.92 77.85Q248.92 78.98 248.87 79.75Q248.82 80.51 248.63 80.99Q248.44 81.48 248.05 81.73Q247.66 81.99 246.99 82.09Q246.33 82.18 245.28 82.18ZM243.41 81.46H245.07Q245.94 81.46 246.5 81.43Q247.07 81.39 247.4 81.22Q247.72 81.06 247.88 80.67Q248.03 80.28 248.07 79.6Q248.11 78.92 248.11 77.85Q248.11 76.78 248.07 76.1Q248.03 75.42 247.87 75.04Q247.71 74.66 247.38 74.49Q247.05 74.32 246.49 74.28Q245.93 74.24 245.07 74.24H243.41ZM256.33 82.18V73.52H261.84V74.24H257.13V77.45H261.25V78.17H257.13V81.46H261.84V82.18ZM268.92 82.18V73.52H272.84Q273.66 73.52 274.13 73.73Q274.59 73.93 274.82 74.29Q275.04 74.64 275.11 75.1Q275.17 75.56 275.17 76.08Q275.17 76.56 275.09 77.05Q275.01 77.55 274.72 77.93Q274.43 78.32 273.79 78.49L275.28 82.18H274.4L272.93 78.46L273.19 78.58Q273.11 78.61 272.97 78.62Q272.83 78.63 272.58 78.63H269.72V82.18ZM269.72 77.92H272.49Q273.14 77.92 273.52 77.79Q273.9 77.66 274.08 77.42Q274.26 77.19 274.31 76.85Q274.36 76.51 274.36 76.08Q274.36 75.64 274.32 75.3Q274.28 74.96 274.11 74.72Q273.95 74.48 273.6 74.36Q273.25 74.24 272.63 74.24H269.72ZM290.46 82.18V73.52H291.55L294.83 80.9H294.89L298.17 73.52H299.23V82.18H298.45V74.88H298.4L295.14 82.18H294.53L291.28 74.88H291.23V82.18ZM306.02 82.18 309.43 73.52H310.39L313.78 82.18H312.94L311.94 79.63H307.85L306.85 82.18ZM308.11 78.91H311.67L309.92 74.43H309.86ZM320.56 82.18V73.52H321.38L326.3 80.68H326.35V73.52H327.13V82.18H326.35L321.39 74.95H321.34V82.18ZM333.91 82.18 337.32 73.52H338.27L341.67 82.18H340.83L339.82 79.63H335.73L334.74 82.18ZM336 78.91H339.56L337.81 74.43H337.75ZM351.77 82.28Q350.86 82.28 350.23 82.18Q349.59 82.08 349.19 81.82Q348.79 81.55 348.56 81.05Q348.34 80.56 348.24 79.78Q348.15 79 348.15 77.85Q348.15 76.71 348.24 75.93Q348.34 75.15 348.57 74.65Q348.8 74.15 349.21 73.89Q349.62 73.63 350.25 73.52Q350.88 73.42 351.77 73.42Q352.2 73.42 352.68 73.46Q353.17 73.49 353.63 73.54Q354.1 73.6 354.45 73.66V74.33Q354.06 74.27 353.64 74.23Q353.23 74.19 352.86 74.17Q352.49 74.14 352.24 74.14Q351.42 74.14 350.85 74.18Q350.27 74.22 349.9 74.39Q349.53 74.56 349.33 74.95Q349.13 75.35 349.04 76.05Q348.95 76.75 348.95 77.85Q348.95 78.82 349.01 79.49Q349.07 80.15 349.23 80.57Q349.39 80.98 349.7 81.21Q350.01 81.43 350.51 81.5Q351.02 81.58 351.77 81.58Q352.06 81.58 352.41 81.56Q352.76 81.54 353.12 81.51Q353.47 81.49 353.69 81.46V78.34H351.53V77.64H354.49V82.04Q354.07 82.12 353.59 82.17Q353.1 82.22 352.63 82.25Q352.15 82.28 351.77 82.28ZM362.02 82.18V73.52H367.53V74.24H362.83V77.45H366.94V78.17H362.83V81.46H367.53V82.18ZM374.61 82.18V73.52H375.69L378.98 80.9H379.04L382.32 73.52H383.38V82.18H382.6V74.88H382.55L379.29 82.18H378.67L375.43 74.88H375.38V82.18ZM391.09 82.18V73.52H396.6V74.24H391.89V77.45H396.01V78.17H391.89V81.46H396.6V82.18ZM403.68 82.18V73.52H404.5L409.42 80.68H409.47V73.52H410.25V82.18H409.47L404.51 74.95H404.46V82.18ZM419.87 82.18V74.25H417.05V73.52H423.49V74.25H420.67V82.18Z" fill="#5A6573"></path>
 </svg></a>
     <div class="nav-links" style="display:flex;align-items:center;gap:1.25rem;margin-left:auto;margin-right:1rem">
+      <a href="#client-portal" class="nav-link">Client portal</a>
+      <a href="#reporting" class="nav-link">Reporting</a>
       <a href="#features" class="nav-link">Features</a>
-      <a href="#how-it-works" class="nav-link">How it works</a>
-      <a href="#who-its-for" class="nav-link">Who it's for</a>
-      <a href="#client-portal" class="nav-link">Client Portal</a>
-      <a href="#founder" class="nav-link">Meet the founder</a>
+      <a href="#beta" class="nav-link">Beta</a>
+      <a href="about.html" class="nav-link">About</a>
     </div>
     <a href="#beta" class="nav-cta">Apply for the beta</a>
   </div>
 </nav>
+
 
 <!-- ══ HERO ════════════════════════════════════════════════════ -->
 <section class="hero" aria-labelledby="hero-heading">
@@ -1206,78 +56,34 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         <!-- ★ EDIT: Main headline -->
         <h1 class="hero-h1 serif" id="hero-heading">
-          The PI platform built<br><em>for FHWA compliance.</em>
+          Your client sees the work.<br><em>That's why they hire you again.</em>
         </h1>
 
         <!-- ★ EDIT: Hero subheadline -->
         <p class="hero-sub">
-          Cirrus Cc is the only stakeholder management platform purpose-built for U.S. transportation PI teams — with a live PI Client Portal that gives your DOT or municipal client real-time visibility into engagement activity on their project. NEPA compliance, AI report drafting, and a complete PI workflow, without spreadsheets or enterprise procurement cycles.
+          Cirrus Cc gives every agency client a live, read-only portal into your public involvement work: task progress, commitments, issues and reports, updated as your team logs it. Your team runs the whole PI workflow in one place, and your client stops having to ask "where are we?"
         </p>
 
         <form class="hero-form beta-form" id="hero-form" data-source="Hero">
           <input type="email" name="email" placeholder="your@email.com" required aria-label="Work email">
           <button type="submit" class="btn-primary">Apply for the beta</button>
         </form>
-        <p class="hero-note beta-status" aria-live="polite">No commitment. We reply within one business day.</p>
+        <p class="hero-note beta-status" aria-live="polite">No commitment. We reply within one business day. <a href="#client-portal" class="hero-link">See the client portal &darr;</a></p>
       </div>
 
-      <!-- Right: app preview -->
+      <!-- Right: what the client sees (all names made up) -->
       <div class="hero-visual" aria-hidden="true">
-        <div class="app-bar">
-          <div class="app-bar-dots">
-            <div class="dot dot-r"></div>
-            <div class="dot dot-y"></div>
-            <div class="dot dot-g"></div>
-          </div>
-          <div class="app-bar-title">Cirrus Cc — Project Dashboard</div>
-        </div>
-        <div class="app-body">
-          <div class="app-project-header">
-            <div>
-              <div class="app-proj-name">Juniper Ridge Road Widening — Phase 2</div>
-              <div class="app-proj-sub">Mesa Peak Engineering · PI Lead: A. Morgan</div>
-            </div>
-            <span class="app-badge badge-active">Active</span>
-          </div>
-          <div class="app-stats">
-            <div class="app-stat">
-              <div class="app-stat-num">47</div>
-              <div class="app-stat-lbl">Stakeholders</div>
-            </div>
-            <div class="app-stat">
-              <div class="app-stat-num">183</div>
-              <div class="app-stat-lbl">Interactions</div>
-            </div>
-            <div class="app-stat">
-              <div class="app-stat-num" style="color: var(--amber);">6</div>
-              <div class="app-stat-lbl">Open items</div>
-            </div>
-          </div>
-          <div class="app-interactions">
-            <div class="app-int-header">Recent interactions</div>
-            <div class="app-int-row">
-              <div class="app-avatar av-blue">MD</div>
-              <div>
-                <div class="app-int-name">Maria Delgado — Canyon Basin Water District</div>
-                <div class="app-int-note">Phone call · Reviewed drawdown timeline</div>
-              </div>
-              <div class="app-int-meta">Today</div>
-            </div>
-            <div class="app-int-row">
-              <div class="app-avatar av-green">TW</div>
-              <div>
-                <div class="app-int-name">Tom Whitaker — Cedar Valley Ranger District</div>
-                <div class="app-int-note">Email · ROW access coordination follow-up</div>
-              </div>
-              <div class="app-int-meta">Yesterday</div>
-            </div>
-            <div class="app-int-row">
-              <div class="app-avatar av-amber">RK</div>
-              <div>
-                <div class="app-int-name">Rachel Kim — Silver Lake Water Co.</div>
-                <div class="app-int-note">Field visit · Reservoir level inspection</div>
-              </div>
-              <div class="app-int-meta">Jun 19</div>
+        <div class="cp">
+          <div class="cp-top"><span>Cirrus Cc — Client Portal · Read only</span><span class="cp-live">Live</span></div>
+          <div class="cp-stage">NEPA · Environmental Assessment</div>
+          <div class="cp-body">
+            <div class="cp-row"><div class="cp-t"><span>Harbor Point Interchange</span><span class="cp-ok">On track</span></div><div class="cp-s">Northgate County Public Works · Updated 12 minutes ago</div></div>
+            <div class="cp-row"><div class="cp-t"><span>PI tasks this period</span><span>14 of 18</span></div><div class="cp-m"><i style="width:78%"></i></div></div>
+            <div class="cp-row"><div class="cp-t"><span>Commitments kept</span><span>9 of 10</span></div><div class="cp-m"><i class="g" style="width:90%"></i></div></div>
+            <div class="cp-row cp-feed">
+              <div><span><b>Open house #2</b> · 64 attendees</span><time>Today</time></div>
+              <div><span><b>Business owner meetings</b> · 11 held</span><time>Mon</time></div>
+              <div><span><b>Noise concern</b> · resolved</span><time>Last week</time></div>
             </div>
           </div>
         </div>
@@ -1287,56 +93,194 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   </div>
 </section>
 
-<!-- ══ SOCIAL PROOF BAND ════════════════════════════════════════ -->
-<!-- ★ EDIT: Update these agency names as you gain real clients/pilots -->
-<div class="proof-band" aria-label="Built for teams working with">
-  <div class="container">
-    <p class="proof-label">Built for teams working with</p>
-    <div class="proof-list">
-      <span class="proof-item">State DOTs</span>
-      <span class="proof-item">Municipal utilities</span>
-      <span class="proof-item">FHWA-funded projects</span>
-      <span class="proof-item">Water infrastructure</span>
-      <span class="proof-item">Transportation corridors</span>
-    </div>
-  </div>
-</div>
 
-<!-- ══ ACRONYM CALLOUT ══════════════════════════════════════════ -->
-<div class="acronym-band" aria-label="COMPASS stands for Community Outreach Management, Planning and Stakeholder Suite">
+<!-- ══ THE PAIN ══════════════════════════════════════════════ -->
+<section class="section section-tight" id="why" aria-labelledby="pain-heading">
   <div class="container">
-    <div class="acronym-grid">
-      <div class="acronym-letter">
-        <div class="a-letter">C</div>
-        <div class="a-word">Community</div>
+    <h2 id="pain-heading" class="serif sec-h">The work is good. Your client just can't see it.</h2>
+    <div class="pain-grid">
+      <div class="pain-card"><p class="pain-q">&ldquo;Where are we on outreach?&rdquo;</p><p>Each status question turns into half a day of digging through inboxes, notebooks and spreadsheets to build an answer.</p></div>
+      <div class="pain-card"><p class="pain-q">&ldquo;We never heard about that.&rdquo;</p><p>Months of calls, meetings and field visits arrive as one quarterly PDF that the client skims, after the moment has passed.</p></div>
+      <div class="pain-card"><p class="pain-q">&ldquo;Who promised the fence?&rdquo;</p><p>A commitment made at an open house lives in one person's notes. When it slips, the client hears it from the public first.</p></div>
+    </div>
+    <p class="pain-turn">Clients rehire the consultant they trust, and trust comes from seeing the work.</p>
+  </div>
+</section>
+
+<!-- ══ PI CLIENT PORTAL SPOTLIGHT ═══════════════════════════════════ -->
+<section class="section" id="client-portal" aria-labelledby="portal-heading" style="background:var(--sky-light);border-top:1px solid var(--sky-mid);border-bottom:1px solid var(--sky-mid)">
+  <div class="container">
+
+    <p class="eyebrow">Client portal</p>
+    <h2 id="portal-heading" class="serif" style="font-size:clamp(1.3rem, 2.4vw, 1.7rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;color:var(--ink)">A live window your client can open any day</h2>
+    <p style="color:var(--slate);font-size:16px;line-height:1.7;max-width:640px;margin-bottom:2.5rem">Your DOT, city or county client gets a secure, read-only view of the PI work on their project: what is done, what is due, what was promised and what is being resolved. It updates as your team works, not when you write the quarterly report.</p>
+
+    <div class="portal-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+
+      <!-- Left: capability bullets -->
+      <div>
+        <ul style="list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-direction:column;gap:1rem">
+          <li style="display:flex;align-items:flex-start;gap:0.75rem">
+            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
+            <div><strong style="color:var(--ink);font-size:15px">PI task progress, out in the open.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Deliverables with percentages complete, the NEPA stage, and a "Coming up" panel for the next 60 days. Your client can see the plan being worked.</span></div>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:0.75rem">
+            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
+            <div><strong style="color:var(--ink);font-size:15px">Accountability they can check.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Commitments and their status, open issues and how each was resolved, comment periods and right-of-way coverage. Every figure comes from what your team logged.</span></div>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:0.75rem">
+            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
+            <div><strong style="color:var(--ink);font-size:15px">The reports you choose to share.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Final PI reports, ready to download, next to the live numbers they summarise.</span></div>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:0.75rem">
+            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
+            <div><strong style="color:var(--ink);font-size:15px">Easy for the client.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">A private link for a single project with no sign-in, or an email sign-in link for clients overseeing several projects. No IT setup, no app to install.</span></div>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:0.75rem">
+            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
+            <div><strong style="color:var(--ink);font-size:15px">Private where it should be.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Owner names, internal team notes and raw interaction logs never reach the portal. Each client reads only their own projects, enforced by the database itself.</span></div>
+          </li>
+        </ul>
+
+        <div style="background:var(--white);border:1px solid var(--sky-mid);border-radius:8px;padding:1rem 1.25rem;font-size:13px;color:var(--slate);line-height:1.6">
+          <strong style="color:var(--sky)">Especially valuable during construction.</strong> When impacts are at their greatest, client leadership most wants visibility, and your team doesn't have to add reporting cycles to give it to them.
+        </div>
       </div>
-      <div class="acronym-letter">
-        <div class="a-letter">O</div>
-        <div class="a-word">Outreach</div>
-      </div>
-      <div class="acronym-letter">
-        <div class="a-letter">M</div>
-        <div class="a-word">Management</div>
-      </div>
-      <div class="acronym-letter">
-        <div class="a-letter">P</div>
-        <div class="a-word">Planning</div>
-      </div>
-      <div class="acronym-letter">
-        <div class="a-letter">A</div>
-        <div class="a-word">And</div>
-      </div>
-      <div class="acronym-letter">
-        <div class="a-letter">S</div>
-        <div class="a-word">Stakeholder</div>
-      </div>
-      <div class="acronym-letter">
-        <div class="a-letter">S</div>
-        <div class="a-word">Suite</div>
+
+      <!-- Right: portal mockup -->
+      <div style="background:var(--white);border:1px solid var(--sky-mid);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(26,111,174,0.12)">
+
+        <!-- Portal header -->
+        <div style="background:#0D1B2A;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#35A5CA"></div>
+            <span style="font-size:11px;color:rgba(255,255,255,0.5)">Cirrus Cc — Client Portal</span>
+          </div>
+          <span style="font-size:10px;color:rgba(255,255,255,0.3)">Read only</span>
+        </div>
+
+        <!-- NEPA stage banner -->
+        <div style="background:#1a7a4a;padding:7px 16px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:11px;font-weight:600;color:white">Post-NEPA · Construction Phase</span>
+          <span style="font-size:10px;color:rgba(255,255,255,0.7)">CE · Aspen Avenue Reconstruction</span>
+        </div>
+
+        <div style="padding:14px 16px">
+
+          <!-- Project header -->
+          <div style="margin-bottom:12px">
+            <div style="font-size:13px;font-weight:600;color:#0D1B2A">Brookhaven City Aspen Avenue Reconstruction</div>
+            <div style="font-size:11px;color:#7A8FA3;margin-top:2px">Brookhaven City Engineering  ·  Project #25-BC-AAR  ·  Active</div>
+          </div>
+
+          <!-- Stat tiles -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
+            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
+              <div style="font-size:18px;font-weight:700;color:#0D1B2A;line-height:1">23</div>
+              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Reports</div>
+            </div>
+            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
+              <div style="font-size:18px;font-weight:700;color:#0D1B2A;line-height:1">89</div>
+              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Interactions</div>
+            </div>
+            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
+              <div style="font-size:18px;font-weight:700;color:#1a7a4a;line-height:1">4/6</div>
+              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Commitments</div>
+            </div>
+            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
+              <div style="font-size:18px;font-weight:700;color:#C47B0A;line-height:1">1</div>
+              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Open issue</div>
+            </div>
+          </div>
+
+          <!-- Deliverable progress -->
+          <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:10px 12px;margin-bottom:10px">
+            <div style="font-size:9px;font-weight:600;color:#3D5166;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Deliverable progress</div>
+            <div style="margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">Public Participation Plan</span><span style="font-size:11px;color:#1a7a4a;font-weight:600">✓ Complete</span></div>
+              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:100%;height:100%;background:#1a7a4a;border-radius:2px"></div></div>
+            </div>
+            <div style="margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">PI Weekly Reports (23 of 26)</span><span style="font-size:11px;color:#1A6FAE;font-weight:600">88%</span></div>
+              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:88%;height:100%;background:#1A6FAE;border-radius:2px"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">Project Close-out Report</span><span style="font-size:11px;color:#7A8FA3">Not started</span></div>
+              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:0%;height:100%;background:#7A8FA3;border-radius:2px"></div></div>
+            </div>
+          </div>
+
+          <!-- Recent outreach -->
+          <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:10px 12px;margin-bottom:10px">
+            <div style="font-size:9px;font-weight:600;color:#3D5166;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Recent outreach</div>
+            <div style="font-size:11px;color:#3D5166;line-height:1.8">
+              · Construction update newsletter — 178 recipients — Sep 15<br>
+              · Door-to-door outreach, Phase 2 — 14 contacts — Sep 8<br>
+              · Monthly update call — Brookhaven City PM — Sep 1
+            </div>
+          </div>
+
+          <!-- Footer note -->
+          <div style="font-size:10px;color:#7A8FA3;text-align:center;padding-top:6px;border-top:1px solid #D8E3EC">
+            Read-only client view · Internal team notes not visible · Last updated today
+          </div>
+
+        </div>
       </div>
     </div>
+
   </div>
-</div>
+</section>
+
+
+<!-- ══ PROGRESS ON DEMAND ══════════════════════════════════════ -->
+<section class="section" id="real-time" aria-labelledby="rt-heading">
+  <div class="container">
+    <p class="eyebrow">Real-time updates</p>
+    <h2 id="rt-heading" class="serif sec-h">Stop making your client wait for the quarterly report</h2>
+    <p class="sec-lede">Your client opens the portal on any day and sees where the PI work stands, with numbers that come straight from what your team logged that morning.</p>
+    <figure class="tl" aria-label="Over one year, a client sees the work four times with quarterly reports, and every working day with the portal.">
+      <div class="tl-row"><span class="tl-k">With quarterly reports</span><div class="tl-track q"><i style="left:24%"></i><i style="left:49%"></i><i style="left:74%"></i><i style="left:99%"></i></div><span class="tl-v">4 times a year</span></div>
+      <div class="tl-row"><span class="tl-k"><b>With Cirrus Cc</b></span><div class="tl-track d"><i style="left:0.00%"></i><i style="left:0.40%"></i><i style="left:0.80%"></i><i style="left:1.20%"></i><i style="left:1.60%"></i><i style="left:2.00%"></i><i style="left:2.40%"></i><i style="left:2.80%"></i><i style="left:3.20%"></i><i style="left:3.60%"></i><i style="left:4.00%"></i><i style="left:4.40%"></i><i style="left:4.80%"></i><i style="left:5.20%"></i><i style="left:5.60%"></i><i style="left:6.00%"></i><i style="left:6.40%"></i><i style="left:6.80%"></i><i style="left:7.20%"></i><i style="left:7.60%"></i><i style="left:8.00%"></i><i style="left:8.40%"></i><i style="left:8.80%"></i><i style="left:9.20%"></i><i style="left:9.60%"></i><i style="left:10.00%"></i><i style="left:10.40%"></i><i style="left:10.80%"></i><i style="left:11.20%"></i><i style="left:11.60%"></i><i style="left:12.00%"></i><i style="left:12.40%"></i><i style="left:12.80%"></i><i style="left:13.20%"></i><i style="left:13.60%"></i><i style="left:14.00%"></i><i style="left:14.40%"></i><i style="left:14.80%"></i><i style="left:15.20%"></i><i style="left:15.60%"></i><i style="left:16.00%"></i><i style="left:16.40%"></i><i style="left:16.80%"></i><i style="left:17.20%"></i><i style="left:17.60%"></i><i style="left:18.00%"></i><i style="left:18.40%"></i><i style="left:18.80%"></i><i style="left:19.20%"></i><i style="left:19.60%"></i><i style="left:20.00%"></i><i style="left:20.40%"></i><i style="left:20.80%"></i><i style="left:21.20%"></i><i style="left:21.60%"></i><i style="left:22.00%"></i><i style="left:22.40%"></i><i style="left:22.80%"></i><i style="left:23.20%"></i><i style="left:23.60%"></i><i style="left:24.00%"></i><i style="left:24.40%"></i><i style="left:24.80%"></i><i style="left:25.20%"></i><i style="left:25.60%"></i><i style="left:26.00%"></i><i style="left:26.40%"></i><i style="left:26.80%"></i><i style="left:27.20%"></i><i style="left:27.60%"></i><i style="left:28.00%"></i><i style="left:28.40%"></i><i style="left:28.80%"></i><i style="left:29.20%"></i><i style="left:29.60%"></i><i style="left:30.00%"></i><i style="left:30.40%"></i><i style="left:30.80%"></i><i style="left:31.20%"></i><i style="left:31.60%"></i><i style="left:32.00%"></i><i style="left:32.40%"></i><i style="left:32.80%"></i><i style="left:33.20%"></i><i style="left:33.60%"></i><i style="left:34.00%"></i><i style="left:34.40%"></i><i style="left:34.80%"></i><i style="left:35.20%"></i><i style="left:35.60%"></i><i style="left:36.00%"></i><i style="left:36.40%"></i><i style="left:36.80%"></i><i style="left:37.20%"></i><i style="left:37.60%"></i><i style="left:38.00%"></i><i style="left:38.40%"></i><i style="left:38.80%"></i><i style="left:39.20%"></i><i style="left:39.60%"></i><i style="left:40.00%"></i><i style="left:40.40%"></i><i style="left:40.80%"></i><i style="left:41.20%"></i><i style="left:41.60%"></i><i style="left:42.00%"></i><i style="left:42.40%"></i><i style="left:42.80%"></i><i style="left:43.20%"></i><i style="left:43.60%"></i><i style="left:44.00%"></i><i style="left:44.40%"></i><i style="left:44.80%"></i><i style="left:45.20%"></i><i style="left:45.60%"></i><i style="left:46.00%"></i><i style="left:46.40%"></i><i style="left:46.80%"></i><i style="left:47.20%"></i><i style="left:47.60%"></i><i style="left:48.00%"></i><i style="left:48.40%"></i><i style="left:48.80%"></i><i style="left:49.20%"></i><i style="left:49.60%"></i><i style="left:50.00%"></i><i style="left:50.40%"></i><i style="left:50.80%"></i><i style="left:51.20%"></i><i style="left:51.60%"></i><i style="left:52.00%"></i><i style="left:52.40%"></i><i style="left:52.80%"></i><i style="left:53.20%"></i><i style="left:53.60%"></i><i style="left:54.00%"></i><i style="left:54.40%"></i><i style="left:54.80%"></i><i style="left:55.20%"></i><i style="left:55.60%"></i><i style="left:56.00%"></i><i style="left:56.40%"></i><i style="left:56.80%"></i><i style="left:57.20%"></i><i style="left:57.60%"></i><i style="left:58.00%"></i><i style="left:58.40%"></i><i style="left:58.80%"></i><i style="left:59.20%"></i><i style="left:59.60%"></i><i style="left:60.00%"></i><i style="left:60.40%"></i><i style="left:60.80%"></i><i style="left:61.20%"></i><i style="left:61.60%"></i><i style="left:62.00%"></i><i style="left:62.40%"></i><i style="left:62.80%"></i><i style="left:63.20%"></i><i style="left:63.60%"></i><i style="left:64.00%"></i><i style="left:64.40%"></i><i style="left:64.80%"></i><i style="left:65.20%"></i><i style="left:65.60%"></i><i style="left:66.00%"></i><i style="left:66.40%"></i><i style="left:66.80%"></i><i style="left:67.20%"></i><i style="left:67.60%"></i><i style="left:68.00%"></i><i style="left:68.40%"></i><i style="left:68.80%"></i><i style="left:69.20%"></i><i style="left:69.60%"></i><i style="left:70.00%"></i><i style="left:70.40%"></i><i style="left:70.80%"></i><i style="left:71.20%"></i><i style="left:71.60%"></i><i style="left:72.00%"></i><i style="left:72.40%"></i><i style="left:72.80%"></i><i style="left:73.20%"></i><i style="left:73.60%"></i><i style="left:74.00%"></i><i style="left:74.40%"></i><i style="left:74.80%"></i><i style="left:75.20%"></i><i style="left:75.60%"></i><i style="left:76.00%"></i><i style="left:76.40%"></i><i style="left:76.80%"></i><i style="left:77.20%"></i><i style="left:77.60%"></i><i style="left:78.00%"></i><i style="left:78.40%"></i><i style="left:78.80%"></i><i style="left:79.20%"></i><i style="left:79.60%"></i><i style="left:80.00%"></i><i style="left:80.40%"></i><i style="left:80.80%"></i><i style="left:81.20%"></i><i style="left:81.60%"></i><i style="left:82.00%"></i><i style="left:82.40%"></i><i style="left:82.80%"></i><i style="left:83.20%"></i><i style="left:83.60%"></i><i style="left:84.00%"></i><i style="left:84.40%"></i><i style="left:84.80%"></i><i style="left:85.20%"></i><i style="left:85.60%"></i><i style="left:86.00%"></i><i style="left:86.40%"></i><i style="left:86.80%"></i><i style="left:87.20%"></i><i style="left:87.60%"></i><i style="left:88.00%"></i><i style="left:88.40%"></i><i style="left:88.80%"></i><i style="left:89.20%"></i><i style="left:89.60%"></i><i style="left:90.00%"></i><i style="left:90.40%"></i><i style="left:90.80%"></i><i style="left:91.20%"></i><i style="left:91.60%"></i><i style="left:92.00%"></i><i style="left:92.40%"></i><i style="left:92.80%"></i><i style="left:93.20%"></i><i style="left:93.60%"></i><i style="left:94.00%"></i><i style="left:94.40%"></i><i style="left:94.80%"></i><i style="left:95.20%"></i><i style="left:95.60%"></i><i style="left:96.00%"></i><i style="left:96.40%"></i><i style="left:96.80%"></i><i style="left:97.20%"></i><i style="left:97.60%"></i><i style="left:98.00%"></i><i style="left:98.40%"></i><i style="left:98.80%"></i><i style="left:99.20%"></i><i style="left:99.60%"></i></div><span class="tl-v"><b>Every working day</b></span></div>
+      <figcaption>One year of client visibility into your PI work.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══ REPORTING LOOP ══════════════════════════════════════════ -->
+<section class="section" id="reporting" aria-labelledby="rep-heading" style="background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+  <div class="container">
+    <p class="eyebrow">Reporting</p>
+    <h2 id="rep-heading" class="serif sec-h">Reporting that comes straight out of the work</h2>
+    <p class="sec-lede">There's no separate reporting job at the end of the quarter. What your team logs each day becomes the PI report and the portal view, so your client sees steady proof of value, and that's what brings them back to your PI services.</p>
+    <ol class="loop">
+      <li><b>Your team logs</b>Calls, meetings, field visits and commitments, as they happen, on desktop or phone.</li>
+      <li><b>Reports build from the record</b>The app computes every count. AI drafts the prose, and a person reviews it. Export to Word on your letterhead.</li>
+      <li><b>The portal updates</b>Task progress, deliverables, commitments and issues, live for your client.</li>
+      <li><b>Your client sees it</b>Accountability they can check any day, without having to ask.</li>
+      <li class="win"><b>They hire you again</b>Visible results are why a client renews and recommends you.</li>
+    </ol>
+    <p class="loop-back">&#8634; and the next project starts the loop again</p>
+  </div>
+</section>
+
+<!-- ══ STAKEHOLDER HUB ═════════════════════════════════════════ -->
+<section class="section" id="hub" aria-labelledby="hub-heading">
+  <div class="container">
+    <p class="eyebrow">One communications hub</p>
+    <h2 id="hub-heading" class="serif sec-h">Every stakeholder conversation, in one place</h2>
+    <p class="sec-lede">Whichever way a stakeholder reaches your team, it lands in the same project record, and that record is what your reports and your client's portal are built from.</p>
+    <div class="hub">
+      <ul class="hub-in" aria-label="Where conversations come from">
+        <li>Project hotline and voicemail</li><li>Phone calls and email</li><li>Meetings and open houses</li><li>Field visits, from a phone</li><li>Public comments</li><li>Property owners and parcels</li>
+      </ul>
+      <div class="hub-core"><b>One project record</b><span>Every contact, conversation, commitment and issue, logged by your team</span></div>
+      <ul class="hub-out" aria-label="What the record feeds">
+        <li class="hi">PI reports</li><li class="hi">Your client's portal</li><li>NEPA compliance record</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- ══ FEATURES ═════════════════════════════════════════════════ -->
 <section class="section" id="features" aria-labelledby="features-heading">
@@ -1344,8 +288,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="features-intro">
       <p class="eyebrow">Features</p>
       <!-- ★ EDIT: Features section headline -->
-      <h2 id="features-heading" class="serif">Everything a PI team needs — compliance, reporting, and a live window for your client</h2>
-      <p>Cirrus Cc is the consultant's own workspace — built for the daily PI workflow, FHWA/NEPA compliance documentation, and live reporting to the agency client. It complements public engagement platforms; it doesn't replace them.</p>
+      <h2 id="features-heading" class="serif">Everything behind the portal</h2>
+      <p>The portal is only as good as the work behind it. Your team runs the whole PI workflow here: stakeholders, outreach, compliance, right-of-way and reporting. It complements the public engagement platforms your agencies use; it doesn't replace them.</p>
     </div>
 
     <!-- ★ EDIT: Feature tabs — each tab is a group; move a card by moving its <div class="feat-card"> to another panel and updating the count on its tab -->
@@ -1518,535 +462,53 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 
 
-<!-- ══ PI CLIENT PORTAL SPOTLIGHT ═══════════════════════════════════ -->
-<section class="section" id="client-portal" aria-labelledby="portal-heading" style="background:var(--sky-light);border-top:1px solid var(--sky-mid);border-bottom:1px solid var(--sky-mid)">
-  <div class="container">
-
-    <p class="eyebrow">★ Key differentiator</p>
-    <h2 id="portal-heading" class="serif" style="font-size:clamp(1.3rem, 2.4vw, 1.7rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;color:var(--ink)">Your client sees the work — in real time</h2>
-    <p style="color:var(--slate);font-size:16px;line-height:1.7;max-width:640px;margin-bottom:2.5rem">Every other PI tool talks to the public or to the PI team. Cirrus Cc does something no competitor offers: a live <strong>PI Client Portal</strong> that gives your DOT, city or county client a secure, read-only window into engagement activity and deliverable progress on their specific project — updated as your team works, not when you write the quarterly report.</p>
-
-    <div class="portal-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
-
-      <!-- Left: capability bullets -->
-      <div>
-        <ul style="list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-direction:column;gap:1rem">
-          <li style="display:flex;align-items:flex-start;gap:0.75rem">
-            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
-            <div><strong style="color:var(--ink);font-size:15px">Two ways in.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">A private link for a single project (no login), or an email sign-in link for clients overseeing several projects. No IT setup. No app install.</span></div>
-          </li>
-          <li style="display:flex;align-items:flex-start;gap:0.75rem">
-            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
-            <div><strong style="color:var(--ink);font-size:15px">NEPA stage, deliverables, engagement trend.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">The client sees a NEPA stage banner, deliverable progress with percentages, an 8-week engagement trend chart, and a "Coming Up" panel for the next 60 days.</span></div>
-          </li>
-          <li style="display:flex;align-items:flex-start;gap:0.75rem">
-            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
-            <div><strong style="color:var(--ink);font-size:15px">Issues, commitments and shared reports.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Open issues, commitment status, comment periods, ROW coverage counts — and the final PI reports you choose to share, available for download.</span></div>
-          </li>
-          <li style="display:flex;align-items:flex-start;gap:0.75rem">
-            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
-            <div><strong style="color:var(--ink);font-size:15px">Privacy enforced at the database.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">Owner names, internal team notes and raw interaction logs never reach the portal. Each client can read only their own project data — enforced by the database itself, not just the page.</span></div>
-          </li>
-          <li style="display:flex;align-items:flex-start;gap:0.75rem">
-            <span style="color:var(--sky);font-weight:700;font-size:18px;flex-shrink:0;line-height:1.3">✓</span>
-            <div><strong style="color:var(--ink);font-size:15px">No competitor offers this.</strong><br><span style="color:var(--slate);font-size:14px;line-height:1.6">PublicInput, Simply Stakeholders, Tractivity and Borealis are all built for the agency or the PI team. None offer a live consultant-to-client transparency layer.</span></div>
-          </li>
-        </ul>
-
-        <div style="background:var(--white);border:1px solid var(--sky-mid);border-radius:8px;padding:1rem 1.25rem;font-size:13px;color:var(--slate);line-height:1.6">
-          <strong style="color:var(--sky)">Especially valuable during construction.</strong> When physical impacts are at their greatest, client leadership most wants visibility — without burdening your team with extra reporting cycles.
-        </div>
-      </div>
-
-      <!-- Right: portal mockup -->
-      <div style="background:var(--white);border:1px solid var(--sky-mid);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(26,111,174,0.12)">
-
-        <!-- Portal header -->
-        <div style="background:#0D1B2A;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:10px">
-            <div style="width:8px;height:8px;border-radius:50%;background:#35A5CA"></div>
-            <span style="font-size:11px;color:rgba(255,255,255,0.5)">Cirrus Cc — Client Portal</span>
-          </div>
-          <span style="font-size:10px;color:rgba(255,255,255,0.3)">Read only</span>
-        </div>
-
-        <!-- NEPA stage banner -->
-        <div style="background:#1a7a4a;padding:7px 16px;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:11px;font-weight:600;color:white">Post-NEPA · Construction Phase</span>
-          <span style="font-size:10px;color:rgba(255,255,255,0.7)">CE · Aspen Avenue Reconstruction</span>
-        </div>
-
-        <div style="padding:14px 16px">
-
-          <!-- Project header -->
-          <div style="margin-bottom:12px">
-            <div style="font-size:13px;font-weight:600;color:#0D1B2A">Brookhaven City Aspen Avenue Reconstruction</div>
-            <div style="font-size:11px;color:#7A8FA3;margin-top:2px">Brookhaven City Engineering  ·  Project #25-BC-AAR  ·  Active</div>
-          </div>
-
-          <!-- Stat tiles -->
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
-            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
-              <div style="font-size:18px;font-weight:700;color:#0D1B2A;line-height:1">23</div>
-              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Reports</div>
-            </div>
-            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
-              <div style="font-size:18px;font-weight:700;color:#0D1B2A;line-height:1">89</div>
-              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Interactions</div>
-            </div>
-            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
-              <div style="font-size:18px;font-weight:700;color:#1a7a4a;line-height:1">4/6</div>
-              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Commitments</div>
-            </div>
-            <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:8px;text-align:center">
-              <div style="font-size:18px;font-weight:700;color:#C47B0A;line-height:1">1</div>
-              <div style="font-size:9px;color:#7A8FA3;margin-top:2px">Open issue</div>
-            </div>
-          </div>
-
-          <!-- Deliverable progress -->
-          <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:10px 12px;margin-bottom:10px">
-            <div style="font-size:9px;font-weight:600;color:#3D5166;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Deliverable progress</div>
-            <div style="margin-bottom:6px">
-              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">Public Participation Plan</span><span style="font-size:11px;color:#1a7a4a;font-weight:600">✓ Complete</span></div>
-              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:100%;height:100%;background:#1a7a4a;border-radius:2px"></div></div>
-            </div>
-            <div style="margin-bottom:6px">
-              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">PI Weekly Reports (23 of 26)</span><span style="font-size:11px;color:#1A6FAE;font-weight:600">88%</span></div>
-              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:88%;height:100%;background:#1A6FAE;border-radius:2px"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:#0D1B2A">Project Close-out Report</span><span style="font-size:11px;color:#7A8FA3">Not started</span></div>
-              <div style="height:4px;background:#D8E3EC;border-radius:2px"><div style="width:0%;height:100%;background:#7A8FA3;border-radius:2px"></div></div>
-            </div>
-          </div>
-
-          <!-- Recent outreach -->
-          <div style="background:#F4F8FB;border:1px solid #D8E3EC;border-radius:6px;padding:10px 12px;margin-bottom:10px">
-            <div style="font-size:9px;font-weight:600;color:#3D5166;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Recent outreach</div>
-            <div style="font-size:11px;color:#3D5166;line-height:1.8">
-              · Construction update newsletter — 178 recipients — Sep 15<br>
-              · Door-to-door outreach, Phase 2 — 14 contacts — Sep 8<br>
-              · Monthly update call — Brookhaven City PM — Sep 1
-            </div>
-          </div>
-
-          <!-- Footer note -->
-          <div style="font-size:10px;color:#7A8FA3;text-align:center;padding-top:6px;border-top:1px solid #D8E3EC">
-            Read-only client view · Internal team notes not visible · Last updated today
-          </div>
-
-        </div>
-      </div>
+<!-- ══ BETA ═════════════════════════════════════════════════════ -->
+<section class="section beta-section" id="beta" aria-labelledby="beta-heading">
+  <div class="container beta-grid">
+    <div>
+      <p class="beta-chip">Beta · now accepting PI teams</p>
+      <h2 id="beta-heading" class="serif sec-h">Run the beta on a real project</h2>
+      <p class="sec-lede">Cirrus Cc is in beta. We're inviting PI teams to use it on a live project, with a real agency client watching the portal.</p>
+      <!-- ★ EDIT: beta terms -->
+      <h3 class="beta-h">What you get</h3>
+      <ul class="beta-list">
+        <li>The full product for your team, including the client portal for your client</li>
+        <li>Founding member pricing when we launch</li>
+        <li>A direct line to the people building it</li>
+      </ul>
+      <h3 class="beta-h">What we ask</h3>
+      <ul class="beta-list">
+        <li>Use it on one active project with an agency client</li>
+        <li>Tell us what works and what doesn't</li>
+      </ul>
     </div>
-
-  </div>
-</section>
-
-<section class="how-section" id="how-it-works" aria-labelledby="how-heading">
-  <div class="how-inner">
-    <div class="how-intro">
-      <p class="eyebrow">How it works</p>
-      <!-- ★ EDIT: How it works headline -->
-      <h2 id="how-heading" class="serif">From first contact to FHWA-ready report</h2>
-    </div>
-
-    <!-- ★ EDIT: Process steps — update as workflow changes -->
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3 class="step-title">Set up your project</h3>
-        <p class="step-desc">Create a project, set the NEPA classification (CE / EA / EIS), and import your contact roster in minutes. Duplicate detection and auto-assigned report distribution groups keep your registry clean from day one.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3 class="step-title">Log every interaction — with NEPA context</h3>
-        <p class="step-desc">Desktop or mobile — your team logs calls, emails, meetings, and field contacts as they happen. Every interaction is tagged to a NEPA process stage, a stakeholder, and a project. LEP and Environmental Justice flags are built into every contact record.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3 class="step-title">Track compliance, issues, and commitments</h3>
-        <p class="step-desc">Log public comments with comment periods and response tracking. Record commitments across 15+ categories. Flag concerns as issues, tag them by category and priority, and track them to resolution — all in one place.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <h3 class="step-title">Draft your report with AI</h3>
-        <p class="step-desc">Open the PI Report Editor and let AI draft your narrative sections from logged data — concerns, outreach summary, NEPA compliance status, trends. Review, edit, and refine. Export a branded Word document ready to submit.</p>
-      </div>
-      <div class="step step--highlight">
-        <div class="step-num">05</div>
-        <h3 class="step-title">Give your client a live window — not a quarterly PDF</h3>
-        <p class="step-desc">The PI Client Portal gives your DOT, city, or county client a secure, read-only view of public engagement activity and deliverable progress on their specific project — updated in real time as your team logs work. No other PI platform offers this. Your client sees what they need; your internal workflow stays private.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ WHO IT'S FOR ═════════════════════════════════════════════ -->
-<section class="section" id="who-its-for" aria-labelledby="who-heading">
-  <div class="container">
-    <p class="eyebrow">Who it's for</p>
-    <!-- ★ EDIT: Who it's for headline -->
-    <h2 id="who-heading" class="serif" style="font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0.5rem 0 0.75rem; letter-spacing: -0.02em;">Made for small PI teams doing real infrastructure work</h2>
-    <p style="color: var(--slate); max-width: 560px;">Cirrus Cc is designed for firms that manage public involvement for transportation, utility, and municipal projects — and need a tool that speaks their language.</p>
-
-    <!-- ★ EDIT: Target audience cards -->
-    <div class="who-grid">
-      <div class="who-card">
-        <div class="who-icon" aria-hidden="true">🏢</div>
-        <h3 class="who-title">Small PI consulting firms</h3>
-        <p class="who-desc">2–10 person teams who need a shared system without the overhead or cost of enterprise CRM software. Built for the way small PI teams actually work — fast to adopt, no IT procurement cycle required.</p>
-      </div>
-      <div class="who-card">
-        <div class="who-icon" aria-hidden="true">🏗️</div>
-        <h3 class="who-title">Civil engineering subconsultants</h3>
-        <p class="who-desc">PI teams embedded in or subcontracting to larger engineering firms on UDOT, FHWA-funded, or municipal infrastructure projects. Every workflow is already shaped around NEPA requirements and UDOT activity codes.</p>
-      </div>
-      <div class="who-card">
-        <div class="who-icon" aria-hidden="true">🏛️</div>
-        <h3 class="who-title">State DOT project offices</h3>
-        <p class="who-desc">Region teams and corridor project offices who need consistent stakeholder documentation and FHWA-compliant PI reporting across multiple active projects — complementary to existing agency engagement tools.</p>
-      </div>
-      <div class="who-card">
-        <div class="who-icon" aria-hidden="true">🏙️</div>
-        <h3 class="who-title">Municipal &amp; county clients</h3>
-        <p class="who-desc">City and county engineering and public works leadership who want live visibility into public engagement progress on their projects — without waiting for a periodic report. The PI Client Portal gives clients a secure, read-only window into their project's engagement activity, deliverables, and outreach — updated in real time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══ APP SNAPSHOTS ════════════════════════════════════════════ -->
-<!--
-  SCREENSHOT CAPTURE GUIDE
-  ════════════════════════
-  Recommended capture size: 1440 × 900 px  (16:10, standard laptop)
-  Browser zoom: 100% — do not zoom in or out before capturing
-  Browser chrome: hide bookmarks bar for a clean capture
-  Window: maximize to full 1440 px width, then crop to content area only
-  (exclude your OS taskbar / dock)
-
-  Recommended crops per view:
-  1. Project Dashboard  — full dashboard view, no modal open
-  2. Stakeholder Contacts — contacts list panel, ideally 8–10 rows visible
-  3. Views Panel        — a saved filter/view active, showing filtered results
-  4. PI Report Editor   — report with at least one AI-drafted section visible
-
-  File format: PNG (lossless, sharp text)
-  File names (place in /images/ folder alongside index.html):
-    snap-dashboard.png
-    snap-contacts.png
-    snap-views.png
-    snap-report.png
-
-  To activate: replace each <div class="snap-placeholder">…</div> block with:
-    <img src="images/snap-dashboard.png" alt="Cirrus Cc Project Dashboard">
-  (and the other three filenames accordingly)
--->
-<section class="section snapshots-section" id="in-action" aria-labelledby="snapshots-heading">
-  <div class="container">
-    <div class="snapshots-intro">
-      <p class="eyebrow">Built for the way PI teams work</p>
-      <h2 id="snapshots-heading" class="serif" style="font-size:clamp(1.3rem, 2.4vw, 1.7rem);margin:0.5rem 0 0.75rem;letter-spacing:-0.02em;">Track, organize, analyze, deliver — in one place</h2>
-      <p style="color:var(--slate)">Every screen was designed around a real PI workflow — from first stakeholder contact to FHWA-ready report.</p>
-    </div>
-
-    <div class="snap-carousel" id="snap-carousel">
-      <div class="snap-track" id="snap-track">
-
-        <!-- Slide 1 — Project Dashboard -->
-        <div class="snap-slide is-active" data-index="0">
-          <div class="snap-slide-frame">
-            <a class="snap-trigger" href="#" aria-label="View full-size Project Dashboard screenshot">
-              <div class="snap-frame">
-                <div class="snap-img-wrap">
-                  <img src="images/snap-dashboard.jpg" alt="Cirrus Cc Project Dashboard showing active projects, stakeholder stats, deliverable progress, and interaction channels">
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="snap-slide-meta">
-            <span class="snap-label">Project Dashboard</span>
-            <div class="snap-caption">
-              <strong>At-a-glance project status</strong>
-              Active projects, open issues, recent interactions, and deliverable milestones — all visible without opening a report.
-            </div>
-            <div class="snap-nav">
-              <button class="snap-prev" aria-label="Previous screenshot" disabled>&#8592;</button>
-              <button class="snap-next" aria-label="Next screenshot">&#8594;</button>
-            </div>
-            <div class="snap-dots">
-              <span class="snap-dot is-active"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 2 — Stakeholder Contacts -->
-        <div class="snap-slide" data-index="1">
-          <div class="snap-slide-frame">
-            <a class="snap-trigger" href="#" aria-label="View full-size Stakeholder Contacts screenshot">
-              <div class="snap-frame">
-                <div class="snap-img-wrap">
-                  <img src="images/snap-contacts.jpg" alt="Cirrus Cc Master Stakeholder List showing contact roster with interaction history panel open">
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="snap-slide-meta">
-            <span class="snap-label">Stakeholder Contacts</span>
-            <div class="snap-caption">
-              <strong>Your entire stakeholder universe, organized</strong>
-              Every contact tied to a project, agency, and full interaction history — with LEP and Environmental Justice flags built in.
-            </div>
-            <div class="snap-nav">
-              <button class="snap-prev" aria-label="Previous screenshot">&#8592;</button>
-              <button class="snap-next" aria-label="Next screenshot">&#8594;</button>
-            </div>
-            <div class="snap-dots">
-              <span class="snap-dot"></span>
-              <span class="snap-dot is-active"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 3 — Interaction Log -->
-        <div class="snap-slide" data-index="2">
-          <div class="snap-slide-frame">
-            <a class="snap-trigger" href="#" aria-label="View full-size Interaction Log screenshot">
-              <div class="snap-frame">
-                <div class="snap-img-wrap">
-                  <img src="images/snap-views.jpg" alt="Cirrus Cc Interaction Log filtered by complaint type and email channel">
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="snap-slide-meta">
-            <span class="snap-label">Interaction Log</span>
-            <div class="snap-caption">
-              <strong>Filter and slice the way you think</strong>
-              Filter interactions by channel, nature, subject, or stakeholder — pull a complaint log, a comment-period summary, or an EJ contact list in seconds.
-            </div>
-            <div class="snap-nav">
-              <button class="snap-prev" aria-label="Previous screenshot">&#8592;</button>
-              <button class="snap-next" aria-label="Next screenshot">&#8594;</button>
-            </div>
-            <div class="snap-dots">
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot is-active"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 4 — PI Report Package -->
-        <div class="snap-slide" data-index="3">
-          <div class="snap-slide-frame">
-            <a class="snap-trigger" href="#" aria-label="View full-size PI Report Package screenshot">
-              <div class="snap-frame">
-                <div class="snap-img-wrap">
-                  <img src="images/snap-report.jpg" alt="Cirrus Cc PI Report Package showing AI-drafted executive summary for SR-154 Corridor Safety Improvements">
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="snap-slide-meta">
-            <span class="snap-label">PI Report Package</span>
-            <div class="snap-caption">
-              <strong>Client-ready deliverables, AI-drafted from your data</strong>
-              The PI Report Package turns logged interactions, comments, and commitments into a FHWA-compliant narrative — branded and ready to submit.
-            </div>
-            <div class="snap-nav">
-              <button class="snap-prev" aria-label="Previous screenshot">&#8592;</button>
-              <button class="snap-next" aria-label="Next screenshot">&#8594;</button>
-            </div>
-            <div class="snap-dots">
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot is-active"></span>
-              <span class="snap-dot"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 5 — Mobile Field App -->
-        <div class="snap-slide" data-index="4">
-          <div class="snap-slide-frame" style="display:flex;justify-content:center;">
-            <a class="snap-trigger" href="#" aria-label="View full-size Mobile Field App screenshot" style="display:inline-block;">
-              <div class="snap-frame snap-frame--mobile">
-                <div class="snap-img-wrap snap-img-wrap--mobile">
-                  <img src="images/snap-mobile.png" alt="Cirrus Cc mobile app showing project dashboard with recent interactions on iOS" style="object-position:top center;">
-                </div>
-              </div>
-            </a>
-          </div>
-          <div class="snap-slide-meta">
-            <span class="snap-label">Mobile Field App</span>
-            <div class="snap-caption">
-              <strong>Log from the field, not just the office</strong>
-              The mobile app keeps your team logging calls, emails, and door-to-door contacts in real time — synced instantly to the project record.
-            </div>
-            <div class="snap-nav">
-              <button class="snap-prev" aria-label="Previous screenshot">&#8592;</button>
-              <button class="snap-next" aria-label="Next screenshot" disabled>&#8594;</button>
-            </div>
-            <div class="snap-dots">
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot"></span>
-              <span class="snap-dot is-active"></span>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /snap-track -->
-    </div><!-- /snap-carousel -->
-
-  </div>
-</section>
-
-<!-- ══ MEET THE FOUNDER ════════════════════════════════════════ -->
-
-<!-- ══ BRAND STORY ══════════════════════════════════════════════════════════ -->
-<section class="section brand-story-section" aria-labelledby="brand-story-heading">
-  <div class="container brand-story-inner">
-
-    <p class="eyebrow" style="text-align:center">The name behind the name</p>
-    <h2 id="brand-story-heading" class="serif" style="text-align:center;margin-bottom:2.5rem;font-size:clamp(1.3rem, 2.4vw, 1.7rem)">Every layer means something</h2>
-
-    <div class="brand-story-grid">
-
-      <!-- Card 1: Cirrus cloud -->
-      <div class="brand-card">
-        <div class="brand-card-icon">
-          <svg viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 24 Q16 8 28 14 Q36 6 48 16 Q56 10 62 18" stroke="var(--cc-sky)" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <path d="M8 28 Q20 16 32 20 Q40 12 52 22 Q58 16 64 22" stroke="var(--cc-cirrus)" stroke-width="2" stroke-linecap="round" fill="none" stroke-opacity="0.5"/>
-          </svg>
-        </div>
-        <h3 class="brand-card-title">Cirrus</h3>
-        <p class="brand-card-label">The highest cloud</p>
-        <p class="brand-card-body">In meteorology, cirrus clouds form at altitude — thin, high, and far-reaching. Cirrus Cc sits above the day-to-day noise of public involvement work, giving your team and your client a clear, high-level view of the full engagement landscape across every active project.</p>
-      </div>
-
-      <!-- Card 2: Cc meteorological symbol -->
-      <div class="brand-card">
-        <div class="brand-card-icon">
-          <svg viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M6 26 Q18 8 30 18 Q38 4 52 16 Q58 10 62 14" stroke="var(--cc-sky)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-            <path d="M56 12 Q63 8 64 8" stroke="var(--cc-sky)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          </svg>
-        </div>
-        <h3 class="brand-card-title">Cc</h3>
-        <p class="brand-card-label">WMO symbol for cirrocumulus clouds</p>
-        <p class="brand-card-body">That wisp above the compass in our logo isn't decoration — it's the actual World Meteorological Organization symbol for cirrocumulus, the highest cloud genus in the standard classification system. A nod to the meteorology roots of the founder, and a mark that the platform operates at altitude: above spreadsheets, above email threads, above the noise.</p>
-      </div>
-
-      <!-- Card 3: Carbon copy -->
-      <div class="brand-card">
-        <div class="brand-card-icon">
-          <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="4" y="4" width="56" height="36" rx="3" stroke="var(--cc-cirrus)" stroke-width="2.5"/>
-            <path d="M4 12 L32 26 L60 12" stroke="var(--cc-cirrus)" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="8" y="38" font-family="Michroma,sans-serif" font-size="8" fill="var(--cc-sky)">Cc:</text>
-          </svg>
-        </div>
-        <h3 class="brand-card-title">Cc:</h3>
-        <p class="brand-card-label">Carbon copy — your client stays in the loop</p>
-        <p class="brand-card-body">Before email, "cc" meant a carbon copy — an exact duplicate sent to the people who needed to stay informed. The PI Client Portal is that idea made live: your client receives a real-time copy of your engagement activity on their project, exactly as it's logged. No quarterly PDF summaries. No waiting. They're always cc'd.</p>
-      </div>
-
-      <!-- Card 4: Consultant to Client -->
-      <div class="brand-card">
-        <div class="brand-card-icon">
-          <svg viewBox="0 0 72 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="14" cy="14" r="8" stroke="var(--cc-cirrus)" stroke-width="2.5"/>
-            <path d="M5 36 Q14 26 23 36" stroke="var(--cc-cirrus)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <circle cx="58" cy="14" r="8" stroke="var(--cc-sky)" stroke-width="2.5"/>
-            <path d="M49 36 Q58 26 67 36" stroke="var(--cc-sky)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-            <line x1="26" y1="16" x2="44" y2="16" stroke="var(--cc-amber)" stroke-width="2" marker-end="url(#ccarr)"/>
-            <defs><marker id="ccarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="var(--cc-amber)"/></marker></defs>
-          </svg>
-        </div>
-        <h3 class="brand-card-title">Consultant to Client</h3>
-        <p class="brand-card-label">The relationship every feature is built around</p>
-        <p class="brand-card-body">Cc also stands for the most important relationship in transportation PI work: the PI consultant and the agency client. Every feature — the registry, the report editor, the Client Portal — is designed around that handoff. Your workflow, visible to the client who commissioned it, in real time.</p>
-      </div>
-
-      <!-- Card 5: COMPASS / compass logo — full-width -->
-      <div class="brand-card brand-card-wide">
-        <div class="brand-card-icon">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="24" stroke="var(--cc-ink)" stroke-width="2"/>
-            <line x1="8" y1="32" x2="56" y2="32" stroke="var(--cc-ink)" stroke-width="1.5" stroke-opacity="0.28"/>
-            <path d="M32 8 A24 24 0 0 1 55 21" fill="none" stroke="var(--cc-cirrus)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M27 3 A30 30 0 0 1 59 18 Q62 22 66 20" fill="none" stroke="var(--cc-sky)" stroke-width="2.2" stroke-linecap="round"/>
-            <polygon points="42.4,21.6 33.9,33.9 30.1,30.1" fill="var(--cc-pointer)"/>
-            <polygon points="24.5,40 33.9,33.9 30.1,30.1" fill="#3A4250"/>
-            <circle cx="32" cy="32" r="2.5" fill="var(--cc-ink)"/>
-          </svg>
-        </div>
-        <h3 class="brand-card-title">The compass still points the way</h3>
-        <p class="brand-card-label">COMPASS &mdash; Community Outreach, Management, Planning and Stakeholder Suite</p>
-        <p class="brand-card-body">The compass in our mark carries the DNA of this platform's origin. The needle points toward the next right step in the PI process — and the cirrus wisp riding above it is simultaneously the WMO cloud symbol and the visual bridge between the consultant's world and the client's. Pointing in the right direction, at altitude, with clarity. That's what Cirrus Cc is built to do.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section class="section founder-section" id="founder" aria-labelledby="founder-heading" style="background:var(--sky-light)">
-  <div class="container">
-    <p class="eyebrow">Meet the founder</p>
-    <h2 id="founder-heading" class="serif" style="font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0.5rem 0 1.5rem; letter-spacing: -0.02em;">A career built on telling complex stories simply</h2>
-
-    <div class="founder-grid" style="display:grid;grid-template-columns:280px 1fr;gap:3rem;align-items:start;margin-top:1.5rem">
-      <div class="founder-photo-wrap" style="position:relative">
-        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAGPAZADASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAQCAwUGBwEICf/EAEMQAAEDAwIEBAQEAwYDCQEBAAECAwQABRESIQYTMUEUIlFhBzJxgRUjQpEIUqEkM2KxwdEWQ3IlNFNjgpLh8PGD4v/EABoBAQACAwEAAAAAAAAAAAAAAAABAgMEBQb/xAAqEQACAgEEAgICAgEFAAAAAAAAAQIRAwQSITETQQVRIjJhcYEGFCNSkf/aAAwDAQACEQMRAD8A+/qUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKV4TgVjbtxDZ7DE8TebjHhNddT6wnP0qLoUZOqdQzivnTjX+LHhq0eIi8LW926yEEpDxPkyO4H6u3cVw3iD+J74pXNxXhGnLagAArDRIUOuwyBmqvIkXUGz77U6hHzrSn/qOK9S4lQylWR7b1+XNx+L3Fc90qvHFMmTpyeW68pOnPvnaoUX4lXXkrbicWzo5PVtu4rSlXvsf6ZrH5l9FvGfqpr9Qf2r3ruK/LCD8Z+MOH5wkWriO8MqJyVJuKyDj1CiRXSOHv41PiVFeMa48PM3ZKAAla1pbJA/xAb/AFxV1kv0VcD9BxTA9a+NeFv4zpku+um+8N+HiKQToS4ToPbzEZI+1de4I/iY+HPFi3Yrt0ECc2dmX0KSHE4zlJ747irWU6O2Y717msZab7aL5CTLs90hz2FdHIzyXB/Q7feskCKmwe14adRQjepIPaUxilQyRSlKkClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUrzUKAE4FWnZDbDK3XVpQhAypSjgAeprVuPfiLwp8OOHTeOLLs3CZOzTY8zjyv5UJ7mvin4y/xTcQ8WRX7Zw625brOo4cSyr8zHbmqG4zkeUVSUqLxhuPoP4o/wAUfCfB6Hbfw2tu83NOQVpzyWz9R8x9h6V8Ycc/F/ivji7vXC9T50zc8ptKeUhoZ+VPYfetBkSbhKkJkSQI4UdWXR5j7gEdO++9YC4XZt6cpiPMcUpS91rJx+3rWFty7NiMFB2Z+TcILDTrtynOvLUdTcdtWsoz2Pb71hZXGslTQYjRBpRkhLhUce/XFY6StjKEoeDSAMuSFDKlH0SP96huo55bSUlpAORgZB37nvUqAlNvguKu11mJceU/lBzqBxj7DqaiFhp1QKpDpWf5BhJPvV159hLoUpBccRjStDY2+nb+lVLcgNguuyXConJ5eMj23/2qVFFLZSma5CV5XXUrII6/5irKp83mJWw4sODpjIz61QqbG1aG4LxCv+ZIcyr9gBVKXJSx5YTGo/qBOfsc1LVEWZAzbqUghbxPXWAQc+me9Xrbd7rarkiSiUtDragsJKAvOPrsQfQ9aoiT3m4qoqsOjIVpaUSQf8JNeuOx0kh1KwpQworJ1AfQ5FEyjVnQYvx545tl6iux5rEN+PgsSYjIjLUP5VFHzD6g19l/Bn+MPh7iZ6BYONn27dcHgGxKeISlbnQZI8u/rtX52SZH9hCWSlQGdKlIBq20Hn2kq8QhsEZJ3AFWTIcT9xGnkuthaFBST0I6H/eruoYr8xPg7/El8Q/hsyxBkP8A41ZklOYcpwqwjO+hfVJx06jtX6D/AA9+I3DvxK4UbvvDskrR8r0Z3Z2Ov+VQ/wAiNjVk7K0br1pVtKtquVJApSlSBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUrw0GwoCk/Md61D4i/ECzfDjgt7iC8FS8KDUeK2cOSXT0Qn/MnsK2tasKz2r8+v4mPia7xR8VJ8eM8XbXZCqBDQlWyns4dc9yTgDbYCqydF4RtmkfFv4jXLjri+TxFepGVpyhiOhWUR0jolGenuep67VyOJd247z8tpkypSs6EnIbBPbA+bHrVy/LccDUYLIW2BqCj1V3J/+9qhCPyIPhmFkqdUELVgFSRncJ+ta5tpcC4SH59rLjctLMkqw+VqHT0SOxrBxLcplYmFxw5JQlOMrd9SOwA9a2b/AIeT4ZCno7jSujaDggj1PvtVuVYXXsvvu+GaQjZtHzY7p29fam5InY2a65PYDykJic90HBQk6sf7VSv8QeYBabeKFKwpTYI5f17GtogWFlVuQuPGdCnBnAGnb/P0qfC4SffmojNLWh1zYJa6j1JqHlXphaebOfmIXneU2HXMeYq7n3+lTY9mUUfnM409NsBH09a3edamYM123xIwdcRhDhyN1nt7Ad6lQuBpkqPie+s68KUlJ29hVXmXsyR0rk6NDjQYDa1ujnyncaQQQlOfvvWJkokmUtnllKfb/eu4N/DuCmOhJZWkY+UAisbK+GLfLd5CCgKGRv8A61VaiL4RkloJVwji/O5YWhhZJO2rGKvMBtDxSgqURvrV61sD/DDkO6mKygrd/Xk5GPv71FNjeauDsQoVqAGN+hJ71kU0arwSRg1F1ThTqKgT0FTQ1KjNhRQUtkFIUSDnPt2qbI4emxHlIdQnKQFHBzsaqjoUQUHJGwwfSrKaK+OXtEy2vuxIylnKouQVpyMtn/Y12n4JfF2X8NfiJCv0V9arHKdSxco+CpOgnGr2xnIrisMFDq1pSVI0kLHoPWsnbYSeStcZ5KUrzqBGQftV0/ZWcKR+ysOXGmwGJsN9D8Z9tLrTqFZC0qGQQfoalpNfP38JvHA4p+BseyvlXjLEBFOVZ1NHJQR7AeX7V35JGKyx6NdovZpVCetV1JApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAeGqVHykVUatrJHQUIbNY+IPEJ4S+F1+4iAJchQnHW8fz4IT/XFflNNuvOvQecWX1tkuryCdS1HUVH3zX6AfxccQC2fw/vW0yQy5dJbcdGSdwnzK6b+gr83lvMouDr0UeZKFAKO2+c1hyTSNnAr5KZypM+8uNsq5jpBOUbBJPqO+K2nh2xsrQH3kFQYACAnoVAd/U9acF8OTJMSVO0qDrqCBoHmC8Zz9MVtlu4O4get0ZttDbDLgJW4knWD0IIHTcVqzyI6ePTydcGIfcauUgRkKxyThauiUJ9E++wq63al3G9MRorGGmk8xaj0J6AfX1rebF8Pm4SA1yuc6VlSnHE7D6elb/aeF40UBIbLjqj1IrSyZl0dDFom3yaDbOC0qDYUApw/Nv/AJe1bHF4Pas7ciWyy2qU6ClAUMjJG32GK6bGt7TSCClAUeuBXj7UZmOt1YJ7AAZzWDy8m8tOkqaPm+1cMyZF+WyQqVN3dXhOE61Z6/8Ap3rpdk4PRHYbR4cHSMrcUclSu/8A99q2zhzhUx35U6Q2ObJdLh1bFI7AD2G1bgi3sJHyYqZZLGLTRxmlSOGGBHQdCwNJzWtcQW6Pa7Q7ISgq22z69On3rq0iEFtkIUR7da1O+cNSJ0+M8t0+HjJUoNDPnWehP0qFOi8sdqkcFTw2pElL0pgpnSHOWD1ISobgeh6VAuXDLcbi1CFRxlWgK/xb98112bZSmSXtIJZTkexO5Na09DQ9xAtx9BWAgAZGwPXP9Kyxyo1p6eP0aVfbKy3ETIW0AQdBKh1zWpHhhKIqV6CSMEk9+uf9K6/NhOyrbJdcd0hA0oQodhvmsWIPNYCXAASOh7VmWVGtPTqTuSOISor9umeRGptRwpGRvV+M6Gbg0wy4cPHdPTBrf79wyh0rbKAcg9ulcouTMu3XNKHEqC2lZbV7Vs48iZzM+Bx7Pqr+FPi5vhj+JNqyOStEG8xVRVIWSAl3Yox2zkYr9CkKr8dLXd5THEVvu0KWWpTDqX2FD9K0EKGT26V+uPBnELHFnAFm4ljkFu4RG5O3YqSCofY5rcg7OZlVcmwDrVec1bTVYrKYz2lKVAFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgPDVJGaqNUrzoOOuKA+Kf44L8l/ifhjhNtZ1MRnZa0AdVOHSn9gk/vXydHs4dmx2UAcx0gKwMhIP+td0/iiuC73/FFdHGQpbVuYahpOehSnK/tkmtD4egMuX1haUJySD5smudqMnLR0tJC0jqPCPCKYcFDpCNJSnII/Vj/5rbY9qabOlISBnsKlW1GLU1gfpz/SrzagAF9jXMnO+z02CCjFFhMZCFeUVIQhQxpzVbQ1qG3WsjFjkrAKd/StVyNuMSzFjOvqwQoDuayrVpSBl0gpG4B3rIR4qm8FSQAewqalpOBtUrkmTSLLMdnw6cBGaqMMqOrQQanNtlKfb0qSlCSnzZ+1ZkuDE5ow3g0pQQRnPt0rFOxCtSm1nA6ZranWkAeXNY56Nqz5MisbRMZ2aDcrMW9W3XO/Y5rAvWlpDhdU0kqOMmukyYTZTjTgHatcnQ+WVA6VAdSk5qu6jJKKkaDc7W07kjbUMKT2rByICWXcgZzvW5ymc5NYh2OlxRSsZxWWEzDLGam5bVPqJwnf1rkvxAsSo8sSkYJxgpxsa7mhH5y2zsUmtN46tzL8bHynTkVtY8tM5+qxXFnB4TwYuTalhXLUnBA3ANfpZ/B7xMq/fw/JtrjgK7TNXGSQdX5avOnf03Ir84ZEVLE3SpsHUokKr7f/AIFihi28WRm1vFtxyO8lP6E7KB/9W1dbDI81njUT7GFVCqE1WK2TWPaUpUAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKA8NULGW1AelVmra1EfLQHwV/Edw8m2/GmdMOnNwUXkhPYDbB+u5rnnCLCl8TN5ScJGo7V2v+KWPyvivDUFBQcihWMbpNco4TAauifJlWrBrj6l/m6OzoVwjszCdEPSE4AFUNpK20JHU1CiyFr8urUBsrfoayMVOXgMdK5+Q9DiZOYaDaMYBPr6Vk4SBzQrOcb1B2TuBVxiW62ryJSPXNa/RtJ8GzIUk4BP0qS2ATg9qwrMlBTnmA4qWJgS3qUr6VZMrKDZmEIwftVeQNsisU3J1pyCR96ktyBjBOTWVTMLi7JTm42NQioBWM7ivXZyGmypQJ+lYt2e0VFQQ571WTLJckt8tkYAztvmsDcWEkEpAGevvUtyegDocHoKx0qalaSnQvP2rFdmZcGAnMBtJUlAIUdwawMthLaSUJwetbDMOtwf5Vipqd8DuKsmRI09flubpzWs8WfmNLzsQnatxlxD4hSkHCjWmcVJcMQLHXof3rZx9nP1X6M5BdGiXxlJAycE19g/wMucocVxcOqUUsKKseROCr/evlGa2HHlJ0nSnY5r6n/gjZP/ABJxU4Vr8kdkBIOxypXUV18E/wAkec1C/A+02zV0Vab6VdFb7Oee0pSoApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUB4rpVBGRVZqhWAOtAfH38Ur0cfFOI2UpK24aVqI698CuN2BWi4sAgajknHqTXWP4oS0fi6r5eZ4NnPr0NcbsTivxVAOBg1yNSkpujtaP9UkdZtqcIQkDAOf6VnopShRON+lYG2JcMdDhVlPqayaXQlQBVgncCuZkO/jTMwFgpqptAUrHrUJklQFZSKhIGDjJrC030bSZJjx0pTgDvUsxtSBsD7Gr0YgkDSNhWQTp2GBUpBzZjktlI61dSdI3GanLYCsEAZ9qpLAxjFXSK3ZCUkKGCNu1QlRiVnSM+1ZsMo0HIq0ppOk9Kq7CZg3YiVoKT5T61iJDK23VEDUAa2Z1IDSlHGQKw8h6MEKUrB23IqFGy1mtPLHMP1rHPr1En0qZNKSS6g4STjHpWEffSM4VvmrbSsmRZClLWskYx0rSOJiGmdawSjHTsPetuVIyVgkZNaxf2RIgOkk5QnYCs+N80aefmLOUzX/7QPOC2oZSQMe29fUf8Eb7Z4t4rayQ6qI0rGeoCj/vXyZPOmSWuaVHOdJGMZr6T/gmmFPxdu8Zbwy5bVAJPU6VA11cCqSPN6n9T7za6Croq030q5nFdJnOKqV4DmvagClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQHisAb1pNw+KPBFvvSrXLvaG30q0qVoUW0H0UsbCs9xVMcg8IzpLJIcDRCSDg5NfM8iFHeZLTkXSVkqOd8n1NaWp1LxNJHW+M+Ojq9zm6o0X+JyZHkfHESYcxuQw5b2VJU0oKSeo2I69K5XZip68R0thROdwPrW1/ErhcQJ4usZJ5KUaVD+X2FaxwCrncQtLzkDy/X3rQnk8i3m6tP8A7eaxp2djiAtwkI6AdqtvzG2HfMfPjCU+tXVlSSEpBJPQCsRLgXCbPKG0BKSMBR61pumdVuug1xC/zlAIV5TvjoPapL3H0SM7y0q0ZOwPWsavg9mNEVIm3Z2OyDq1LVjI9a1C+3L4ewwlKES5z42DoJwT9ausd9GKWdw7Z1O1ceNyHA2EkqUCUnPWtwtvEJnoGhONPXUMV8uxr66iaE21TbBSdSUOJVqH+9btw38Q58OXpu0ZrO2FNZAUKrPE0ZMeojPpn0hCkB1vPy7d69MpPMIAzv1rVLDxPFusMFg51HHzYwPpW0NNJKAcjesDtGyj1ctLbmhRGPWoUycGkFeQPQGo93JaTqJxg5/atG4g4p5LWhJCl4IAJqEmxKSXLJPEPFb8dS0pUENBOcgA5rmNw+IMtx0tMgYB+UHesNxBfrnOklmPI+X5yflQP9awMWbAt7pXKfZmnUOYluOVFI9yDW3DFwamTUqHs3RnjCVJWW0tFO25VuKqTdHXHuYlskH5vrVNi4n4FlfkOxmmlHY47fvW1ItfD1wZUu2qATjHlOCPtUONdlI5Xk6Zq0iaAsKGB9N6jSk8yIvVvrSayV7sT0KPrQApA3Kx/rWNSrmMhBHQYpGk7LNOqZxDiVCkXItHAU0ogkdhmuufwt8d2Tgf4xvXG/vOIZct7jaeW2VqWvIwlIHc7Vzn4gRuVe3SAAHgAMDritm+DHCc27X5VyRHKw0kb4+TPvXQjk2w3nJWnWXLsZ9dSf4lL6u6pet3CrDdsSrBQ+sl9Y+o8qT7b/au/wDD17jcRcNQ7zEKuTKbDiQoYI9QfcGvj2BCQi5uQ5CU6kJ1AgdK+o/hYjl/C+AjOQFLx9NVZdFqJ5ZNSJ+W0OLT44yxo3ZNe14npXtdA4ApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQCvCK9pQGvcaNOu8FTA0MqCdWOtfPniNMljKQQc6x9K+npTQfiLYUMhaSk18y3KIqPxbLhrJAYWScjFcn5CD3KR6f8A0/mjtnjfZhfiBEtU/hGS2pB5yWiQnHt61wn4Vsc66PvlCdLZIwR/lXcuMZ627K6zFDaluoLXm3wCOo965Z8PLYu2IkNujz6sH960ovho3c+FrIm0dDaS2XcvN6k+/apKksNICyFoSThOlOCr7n/aorS1KcGgkVJYYbemrUNUh9PzPLIKWth6/atWb5NlRs026WOVe7msSH1qaKsht0kjAPT6VRxPYlrvVpulqsiuXFQUOw2wkIBCT5h7HP71vzcYIkBxTqCB3Cc5qal+On54Tzx9kAD+tbOHUePkwajTwzKpI4xw1ZJ9tmWs3ePLmxokpyUuVPKPEPahgNDAPkG9SZFsMjiZ1MS1Jct7hKgxnVoz6HsfvtXTJkHnpU6iK3Gwc/mq/wBBUFFlxg8xSO5IGkf0rPPN5OWY9NpIYVUSFw7aVWx3Sp3UnRkJJ3R6AnvW9xbqUx8KO1a4GQw2Et5GTlR9alxl5ZIX2rTycs6OOFnvEFxUqCAFk6jj6Vz+ZanZyVyY8hJeBILbmwwOmT3+lbffFoEdpBJytW1a+ltIzkZye1RHgZMZpjNtuke/tSrhDjSIrav+7t+VCv6b/erV34VustuQzbGnY8WRMTPSqGsNvJ0jBaUTsUHriuhtW9Tf56iAnGdaTkD65rNxJobWkOW5mSOmppWg/tWzDPs5Rzs+kjn4kcxt/B82RdL1cp9piIROGlLK8LQ17jONx2xSx2SZw9cGyS/ILYISQgkFI9T+r6GutuTYyfMLbPQr+bCSB+5rGuR2X5aXJzMppOcokc7YHsdqw5dS8rcn2ZNPpY4VSMeRClwCvlBxo7r5SSUp+qRk1pMtppuc4htlYTnYlBSMfetzmR24srStZhSyNpjBIS4e2cVrd+kXFt5CLgpLiceV1Axq96xQlyZJQs5Rx/EbcktqKMbHSfeuzfB6NJsnBMJIZQlD55iloHX2z9K5lxNb03OIDrKXU7pI6n1ArpXAKX7Vw3FS66dGgEZOyvfFbc3cDV0kK1DZn7m8pPF616cc1vA1d6+ruA4KoHw+tbCiSSwlw57at8V8o3haZYhS07q8ShskehIFfZFuQGLVGaAACWkpAHbAFbnxsabZrfPzqEIExPSvapBFVV1TzApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUBSsZFfOXxE12zjK9KQBlakuHPoRX0eRmuIfGCzFPELUsDLMtgNr23yj/wCK0tdByhaOv8JkUNTz7OLRXmry+UczmK1HAz09aolW5q2vvFnbUcqGO/rVEyCeD7sxJYaUphxWpZO+c/7Vkb+dNwUP0qGsH1zXE3HqtU1KSaLEPU82lkHSFDzKxk4/0rOx4ilMBptoIb7Y6E1h7avS2CDuutpiAkIGdsYxWvLl2Vh0RvBvJHzYqoJfQnyDP1rNJb23SDXjjKUoBSAKsjPsRhyhxacuhP0xUCS8suFtOyB29azrjOpB3rBXBYjqKtOtX8qabmFjSIz6+WgLVn6VQ1JSdhkUU5zmk6k6T6VfjxgWtZGo9hVzPgX5Ua/e33HH0Z/SdsVDbcKkZ0/tWYvzAbaDgSAT2rCx3lJJDaCSasic65M5a1JeaU2R16g1kxaUuEONjBG+1Y6xzY7ktUV9vluAZCvWtraQEJwFBWfSsVtFEkYsRXEJ0rUVferqY6EJ3yfruKzbTKVo20575qxPb0xSQgD0xVbE4o1p0tNrVDeb1xFnufkPrWmX6K4wXYDrmpIytlR3+2a3V5WpK0LSNxgg1qF8Qp6EoFWVMq8v/TVo9mpk4Rp1tjon3iPb5IC2S8CoYwSBvitkuFyTaF+HYHkQCG0nfCT7exrDcPgf8Yx3FfpcJ/oa3Wz2Zy5GVPuMZttRUUtDqUjtk1s3xRhxRUZbirhdE693qx2tbW8ic0SB3SlQJP7CvtpKAkaR0Gwr5r+B1jcuHxBeuj6dTVuaJGRsFq2SB9t6+k0bYrs6GNQtnn/m86nn2r0XRVY6VQOlegnpW6zilVKUqAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUB4a034kW1ibweuQ6PPGUFoP3wRW5God0gNXO0vwXhlLqCn6e9UyQ3xcTJhyeOakfOUyDGnRuTJbC09s1qPEsdTK2lKOoITywe+B0FbtdIM2zznbbIbUl5vYe47EeorT+IUr8Ijm4BB1ddz9a81LG4ZNrPcykp49yMZE2Zbz0raraoKwEmtUjg+HQPas1Z3lBQWfXFYJMnF1TNxbKdGD1qh5xpDaitWnAqOXuWnXnPesU5IdlTjzQrw42IBwCahGypbeSuTNcdxycpb/AJvWsc25HEpbkxeD0SnGc/Sq5r7SUBtK8EEpx7eta68oqVh1GcE4IVms0YWN1mc1QZoCoiwMfMlQKVft3rM2aEysKQpZJAzitCbeWAQEqSUnas5Zr85HllpeSQjZR71k2ExnTsyfFtvit2wOg4Xkj61pURyJCUp17UVnbyjO1ZPim+reCUgEkK+Ud61gxZUhZWEFOd8E1KgTPMmZ5mVCfubbsdWoEdcYrZ4zimRzG1F1BG6e/wBq5xDcLDmd+uc1tVtugKSCrBBwBmqSgV8pukWU08BpVuOx6ipEhYMdQx0rWmErcUqRGwh5PbPz+1ZJE5cm36wnSe4PUVrv6Jc7Nfu75ZWo771qt5Vo1Ix1GDWxcQKJjlYBPlPStdnoUqIh1SSNaUnftV4dmvldo1uzILXErIIz5s59cCurw3mnreUNYPl6VzqwwXZHEOtuM/IQyFLXyUFZQjoVEDtmun8FcE3PiXiMRIaXWoIIMiQpJCQn29T6YrbjhlNpI1fPDGm5s6/8FLY7C4Nlz3E6fGydST6pSNIP+f7V04dKh2+3x7XbWYENsNsMoCEJHoKl74rv4o7IJHjtTkWTI5r2XUk4qodaoR0qsdayMxFY6UoOlKgClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAK8JHQ17VJG9AYO/cM2m/tpFwjalp2S8g6Vp+hrn3H/AdptfwwlvQWS7KYUl0yHfMsjO4z6b11wjIrF32Ai5cOToK06g8wtGPqP/isM8MJctGxi1GSNR3cHyTFQNCQalwSWZWnsSNqtRG1JGhYwpJKT9RsalKAbmoWdhgV5bKuWj2WB7oqRsC1ZbJHpUBWhtpSl9OvpU+OBIaJQc1hLwsJSGHUkAnKs7DFUhdmy3aIymkTV60AkjsDVhdqc/UcCuPcd8OccwOIVX3hXie4IhrIWYSXDy8d047dK6P8LpMbipSYN0uM6PcC152C6UFKh3B3zXSUPowSy7OX0bJDs4bCuZsFDrjNRZtrynXGUSlJ64xg/wClbU3wdfkQ3nYnEEkraJHLkNhwKHrnah4V4rZYStw25/mI1kJ1Nk+x2O9ZfBP6MS1uB9yo1CNb1SJCnFpQSCMAjNTJNoVyyoAp9QRWwR+EeJdGptm3R8pKyHHVLIx9BVDvC9+ctfiHr22yVkJDTMfzdd9yTUeGf0VeswLqVnPZ9oeblKwjHqQRge9R46FNLKVFPUYINbhxNZOHrIFKu1ylKLLHMdCnz5lH2FfMfEEHiPivjhSuGnpsKGhWGlc5R1D1IH+tV8X/AGIjq1P9EfTfDzyZaHPzUkp7isihPKuEhs4KXE6tugPStJ4DgzrVb0R58kyHykBxZ2yfX2+lb840lLJcxuBXOzLbI3cTtcmqcQ6kQlNpI1KIT/WsRdm0twm2BnUhI61l55XLvDMbB+cKP0HWsXfnw7LcUBp0p04pBWRPqzff4ZIRk8d32fuEMREsn0JUv/8AzX1AG220aW0JQn0AwK4L/C/ALfDvEFyKCnny0NBXrpTn/Wu+npXp9LH/AI0eJ10nLPIt96GvO9egZraNUrR8v3qsdapSMCqhUMFY6UoOlKgClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAK8PWvaYoCmqFJzvVZ60PSpfRF0fKXFNudsfxAudu3DYkKcRtsUq83+tWZKdbKVJG9dL+NPD7iVxOJGG/KkeHfIGevyk/71zZlwFpI1HpXmtbi2Ts9j8dm34kiRaJrba1NOgp1EdKjcThDiEHlFQCtOo1HdQpB5iex61fXKMyMA9pKUkbY71qx4N+yFGQhMcRglJSeoIzgVh5XDhi3H8RtTio8hOdKmjgj1xWxOoSVBKMAgb4q2hawrzBO3pWzDIyzqqo160zOK7YxKYtnEd0gF9fMWlag4Crv84OM9MCstdPiB8WhbVMQpVliuhGhD67Wpwn32WE/0rKtKDwVrYCsen+tVS24q0AFTiAN8J3xW7HPL2yFptPP9omIg/E74qsWZTV0j8JypARp8UzGfbUTjGrQFac1g7hxfx1crMzEnXktrZUHDIhxwwtagcjOCdq2cx4CmgUPLPqMVSiFB1ZwVnsCKSzsyLSaSP6o5lcI1z4kviplxfckyFI0l1ewCQdhjp3rYbXaI9tYCWkDWeprNSYyW9SUNJSrPUDpVprABBQVYrRyzb5J2QX6ouwgWpiVgE+oFZi4XFBjKSP0joTisTCV+YXFDSADUK4TRIkqjtJ1E7Z6ZGawSW7sw3T4JtmC5Eh6asZTp0pOOgrWL07qdkL2+bArbH3fwywFlOyiMbdq0G5vak4GVEHJT61OKNyorle2DZ9XfAC2i3/BCA5o0rluuyFH1yrA/wAq6n2rXeBbWiz/AAzsduSkgtQmtWT3Kcn+prPajnFerxLbBI8Llk5ZHIHrVaOleJGTvVYAFXKHtVDpVNVDpUMFQ6UoOlKgClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQHh615Xp61QetSgRLrbYt3tEi2zGwth9BQtJGevevmTiPh24cK8QLtcpSigHW052cQTsR/kRX1NWvcX8LQeKrAuFJQA+nzMPD5kK+voe4rT1enWWP8m7otW9PP+D5sK0rTgjb0qEv+zv8xR1IUdgO1VvsvQZbsV1IQtlZbUnGMEHBqhzLiBntvXBeJx4Z6uOVTSaJSlNqQFLKs96gqkKbkb+VsdM9qvoy6MJUBt3q1Ia1R1Jzk1X9TYxLcS2pcflq0vDA7g4Jobi0pQbddwT0ATsfvWHYYIdUFJIHrV5xvAGftV1O+jP4E+TIl9tx5eopAA2x1r1pSW1lesadOACR1rFpY2yrzH1zVt5txKCrTj0qZTCwokzXiVlQKFKyAQk5x6GseHVKWplZOkEjVnpURkuEOnYEdh1qRGQrw+XFYWo6sEdawu5FMkaLsmSWImnTuqoVsbEibzFnGDvVuc4VydOc4HSpEUCKyTgZO5NWowLkqvcnWUtJXkJ61hLTBF04qt8IjKZMtpkDucqAOKuSHfFOlKc+Y7n2rE311y3WSQ5EccZdQ0pTa2lFK0kDIKSNwazYeJIw6i3jlR+gbTSWI6GEDCUJCAPYDFE/NX5v/Cb+MH4h8PT41tvt4XxTa0qCXo1xSBLSnoS28Bvj0Vmv0J4S4nsvGfCULiTh+WJUCWjW2voR6pUOygdiPWvSR6R4pqnyZ3FKUq5UVUOlU1UOlAVDpSqR1qqqgUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBTNK8PWgPD1rzBzXtKlAprwjNe0qQfOfxYswtXxDdfCCmNPbD+fRXRX+Q/etBSlQB3OO29do+O7tsFqtDTkhtNyU8vkMK+ZbeBqOPYgVxZDuob1wtZBRyUj0fx892FF9pxSSMjapbKUKJzvnpg1FRhW22e1XAlaHAtoHX+odjWo4nTxToyDEdDqiCjPsKrNrLitKVKTk9E/61bjSuUrKxpVWSbntJwsHfvvUKHBtxz/yY/8ACVJXpKVBXvVuRBU2jD/U9AO1ZZc1Ly1ZcGf8qx05/RgrI0+tV2GTz0YWVFQykrbQMHYkdax0l5KGeU2rz9Nu1Tp0wE4YSEncFRPX7VhVthCioZKj3qUqNaeS2WdOhWc6iD8xqiQ+46nlt9+pq9oOKux4gdBKQQQf3qXSISbZYjRkIQVHOawV8SmS2tlYCgoFJyM9q3BxnDGkJ0kVqlzaytZG2nNQnzaLyj+LR8bzUyLRxa/HJWgR5RSFdMDVjb7V97fww/EQcNS2rXLcxZrolKjk+Vl4HQVj2O2f3r4o+KNpEPj+Q6y0sIk4dylX6ht0r6I+HcJ6JwVb0PIKHQtxJSpOc5aSs4OPXB9q9Np3vUaPEaqOybTP0gSoKTkbg1VXLPgvxz/xJwsmyzntVytzYHmPmda6JV13xjBrqXpWWSpmume1UOlU1UOlQSB1qqqelehWTUMHtKUqAKUpQClKUApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQCvD1r2vD1ogeUpSrA8xWH4o4ktXCPCc7iG8SAzDhtlxwk7nbZI9ydqzNfL38VnHCGLWnh9txC48QB99hJ8z7x+RvGc4A8xP0oSlZ8ucd/F6/8XfxCW3iW9PcmOJQbjQ+YQmOyrYZ36nIrubQ1MBW1fC1+myPxdcyS8FOJc5pUnsrtn9htX2XwXeE3bhSBL1ZDzCHD9SkZrk6+P5Wd74tpJwZsjeQQfSpzJCkZzvUQJ6Ed6kNJVnauc3R1lFov5KV6hjPvVS3luIwsI27hODQNnTunP1qko38x1e5omZPHfZYcWVOa0+X1x3qI8kqXqWSr0z2qcUexP0FRnmzg5yO+MVXcNqXRipRAyE5zUdppbh+YfepvI5h3OKksQs7g9KhyLKNlmJCUsnVpqc1HQ05sNwd6ux45Q8VEGqnSE9OtYm7M0Y0RJSEhCiRgVpF5WlCXVEgCtquMwpaKA4Mg9MVzXi+7CKVBKsDBBHvWTGrdDJJRi2zkXE9uRxJ8WLTaWyXQ66lKw2MqAKx0r6PREahraisrJbRJkqxpwQU6W0nYj32IyPeuR/Djh9y4/Ee332UHG0c9x5CkpBUW2gVKICsA5OABnfG1djCQllx0rbdW3FSpYSoacrKnVaSRnqUjB3SRpNes0OJwimzw2ump5W0ZPg6/wAnhbiiNeIQIdjAFaTslxvzlSPuB69a+xbTcYt2s8a5QnAtiQ2lxBHoa+IGk/2GVsFoDCiQNPdOkKA77r6D09jXe/gxxnFiOL4Nny0bqK4LhOUr6BSEn6jI+9bOaBqRZ3Gvc1Tnava1S57mvRtVI61VQHoNe1QSRTJ2qoK6V4Ole0ApSlAKUpQClKUApSlAKUpQClKUApSlAKUpQClK8NAFbCvBXmDQVKB7ShIAyaxl3v8AabJEMi5T2IyQM4WfMfonqalc9ENk+Q4GorjqvlSkqP0G5r8+PjveXbheZl0kPtrkSnnPDtZ/umh8zhGep2T26V9N8RfFx69XBdnsEfkRXWV/2hadTjn6SAn9Ox7718ifEO3XG8JlXhH5za2HWoyAdktNkJz36knvV/G6tl4Oz5Xuz5dlPqBOVrJ1V9Y/Bi5rPAFtjOq1FLISM18svQFquSWVkBIXhSSeuAa798J56kWiNHAA8oAPpXM1ytI7Pxv7cn0Gg5SBjpWQhI1L3rFQFFcFKicqG1ZWAsJkYPeuRKNnoOzLMxOaSnSfvR63hCkjlE571kYjaS1kKAHqTUxTRDZJWkgelUot2ay9bgAEq1BJPaobkYeZs7AdK2R5sON6SSE+3WoK20jtmqFqRgVw0NrCU1eaaDYI3q+4kmXjT5elVuDyuHJBUMVDMkUiG65oVgZFYm4TXGklIxk9DUiY4pClDVnA6mtRuVyWglIIUQd81ZQstJlE64IYR5vmPvXMuKEyL3c24bABU64lBVnTpycZzWzXGW6+dLSRzVHYen/xW2WXhgWARrlMQ47cG2kz1+TBb1HSzpySlxOo5UPQZrp6HS+SaOP8lqowhtZNtNkhW5ydCBaRAisN2jUop0ggcx8qIyCFdEuDud6mlTzi0AocLsh4ylZUTls4VpOE9cJbbIPRQB71LEJuKzHs62hJYIWFpS5uRrCnm0nuHnSOWemEmrclUp52S4XS+83lpBQFjmkqA5np51lI9lN9s16uGOlR5GUrdkBgBN0Di3dTTklJCl5SFtt+Y74yASnr2NTEcxV/WUF5uUyljmJWNK0uq1vKJOcZwR5xhKtjtVtUYGS3HbWpLaWCpB3ToKnAyDnJIHlWdxspRB2NSmGUoQZi2wlKpM6UCz1ShtvlgkA6kg43KcpqzVlDNcMfHPjmFHaL8lFyjgYUJ3UAd+YMZP712HhP44cNXuQmBdkrs01W6UST5FD+YKxsPrXy/aEPNWq3c5rDzzPi0PqGHWkE48rfT/8AoMH+ZJrImHJClriPIVglS3XwGsA7+d5GRqPZGE+4FYZYIv0G6Pt9pxt1tLja0LQoZCknII9jV2vjSxcZ8X8KzQxY7nLbSMO+AUkOhxJ/UU7jH0UPeuqcM/xBBRDHFdq5YQrQ5KiHUEq9FI3IPtmteWCSClZ3elYSy8VWDiFnXaLrHlEAFTaFfmIz/MjqPvWYBB6GsLVF0yuleDpXtCRXo615TNQCqlU5Fed9qgFdK8HSvaAUpSgFKUoBSlD0oBSqdXvTV70BVXmoZoDmmN6A8pXpGBmsVeuIbTw/BMu6zW46OwJ8yvYJ6k1KQsyhOBmoNxvFttMHxdxmtR2f5lqxn6Vx7iP43vpW41YbeWkDpIfOpRz0wjtXK7lfr1dnHJN5kuuSG0krccWo6T6JHTP0rPDA5FHI61xT8Yn3SqJwykNpBGZK8KWoE4OlPb71yC7S7jeLhKlT5UmUktK5jo3WTnbfoOwIB9K8ZjpbSFqb1LQlT2sJwlXYYzv2PToR716WVx16iNk4WvSkjSfUj+mMjt6VsrGo9EJ2WIiZEdhS0Nag0yUqUpOVFS1YCc/U5z1wBWs3NBXxZOtrfLRDtlvbhIwMha1PDWcYB3ORkitvhNAOhTwzl8OL2yAAFKxkbjcAAg9KwFzaTA4kEZloeIFnEt0bf3pcKhgalZ+bp6VE/ozY+D5a+InDqeH+Kw/DZxGmklIyfKSd6z3w+mFmU2xo+XYYPaumfEHhNHEHCKGo6E+MYQeWADham0BSlD/D5sevqO9cd4VdLd2aGVIIVgg7HNcbWwOto5VI+pbFJDkQA7eXJ36VmGnOS8F6jg1otimYbbGroBvW6NuokMJ0g6h1rkSjTPRwluRuFpktusgKAO1ZXKQkkDb0rSYMxUZwHPSs+1d2nEbkD2NYyxNdPbPWsc64EnSnB33qt2Y3jIVv6noKxDklsuqCHMnNRt5JskFYDhJ27VFlvpbQPODjoc9a8W+nHzb1g7lLbSk4OMVVRLKRAus4AqGfXvWlS5BccIAKiTgAHJPpU65zNalYUPqazXBVghqlM3K6SIzSnnC3HEhYQlASNS3FZ6AJOxx1rb0+B5JKKNPVapY4Oyiz8Jtp4lgwZLchcgtmfcFRglaosVAypGgnza/8s1txUlTrS4y2WluKFzd5JHKbddyhlTaMZSlCAorb/pV+0Rm3Yzk+YhYF3dLzbcgp5iIDG4LEhJ3Jx8h65qIl+bLgrnNrU5KuDxdw3kLLjvlStCUjOttpKtaP1DNer02njhjS7PH6jPLNPcy0nU3GcVEbc1SVIZiJQslWBlLDYwNin8x5J7g4r1TaXHI0ZrQVRkGQkqB5am0nltH1KXHdS1fyqFVupYU6whlOIpZW4w4M6BqUGGTqzsE+YpV+g5BwKrbejtc6cpSkht1a2XWkpQVtxk8tIQM7KUs5Ujosbitk1y3GUY9ylTCkEsP/AJmopyUxmsFRUM6SVKPm+VeBneo02MpjhZcVIDchVuajBlwDJdkrySEL8pOD1SoCpDkNUOzMW5/S0+8lm3NPNKwguPK5jwSroOu7TnfpTiW4+GtsyVHQ2tKJS3EMa0Nk6RyWRyV5Sd9SsoVUAh2aEt7nLSttpiRJRbGS82plPIYGVkHzI6p39zV61pElTd2dhgIeekXBZYUhSkMtpKUABJScKOO3ar64UW0cPKtrMRxmQzGRbGVeHeYIfewXSFNkpJAI3qS7DRMjC1wpyHlvvNWhlKZLUjDbYy6rSoJVjOe9EQzGvtpjcOpXLkxUJ8IiVJDrK46wtxZAzkYcJB3GRn1NULszTalLjapq0LDRabcDrslWNghX/LAyPIvOexzis3PjylXCPDbeDbc6YXfzQ7FDcWOnY/qRgkfTpVDqnLjIjLmsqdQEP3aQ/HS08SFeVtJU2Uq646j7VMkEa7FelwnWX25KohbyUOxMlxpWfldcyAnfI9jsR3rpfDXx1vlqjpj3RDF5Sk4CQ4VSQB1PkBBHpn9654q3It8h1i4z5hTFhtOLDqdP5yzkAocACtj0Oe2MVHdtK3PEMx3n32WZRY/szZHnI1BPlJ2G+wBrDLEmQ3R9ScOfFzg+/llpc42uS9/dsXHSyVn0Sc4Nb2haVoCgQRXwu3EcbIceW2oqWcBpHzDscfMTnqe21brwl8TeIeDnGo6Zyp0JR0rizHudpweiVA+T6ZrXlp65RMZH1nStD4Y+LHCnESUNOyTbJaiE8iWQnUf8Kuh/pW9AggEEEHcEdDWBxa7Mm4qr0V5Xqagmz2vQoV5XmN6hgrpSlQBSlUEnNAe5NeFWRXmTSgFKVrnE3HPDXCcXm3aeOYThLDI5jij6aR/rUpN8IGyita4n45sPCsYuXCUFPYymO0crP27Vyi+/Gi43QlmztLtkfutzSVqHck/pHsN65msuyOY9Jlc5+UrdbqyshOcncnP/AO1sQ07fZRyOk8SfGbiGeRFssJuC24CA4k63R6EnoB9K5zIud5lSly5UxT76iEt61FZ1HrjP9cehqnDSkOPJVzAFBlIQTpJ6Y2wnBJ652xV5TWWHHeS0EsNjGcqys9PlwN8pBBO1bKhFdIpf2RilCS2pTUhRawDg6FKWcDYbbg7Y96t5AbQh0NtBBDjpUeu5ONgM56jfoPeryGGmQpCnXHA0NbxZIACt/TYHqd1b5r1uEpxoM8pnf8x4ncYG+n0H7/pqy4I9lpC/Ep0B7Vzyk6UDSVNjucEnBHUZGCqprQQsJA0pQXTuSAQEAjOOif6k1EIdWUvIfQp1aToARqCE5zqIGcHG5HqRV1krZkqDjbqENAIQlSxqBxvjOSFbadhvvUclzG36+Q+GuA518mLXyClxxxaSHi2VDDYSCcnUR32Gelct4B+Ndk4z+J8s8QNt2JUpt1lt6bKBbU2WwNBUlGEqykYNPj/chMs0Xh6BODrLep55jOtPOVtlKsBSduqFfKc18yNxJCZbiSjStCsJ6EA5AHp61DRMZcn2slKEmI64CppaHNIWhQAUsAago/N0+Yda51dvhw69eHb3ZElaQ4tzw6RgrQFEakjuc5OO9br8DeJrHxP8OoNkul8YPFdpaVFhIu8lS2pKCcp0pzjUDkZ+gwc1nI5Cr4baqZMj3GLkZdZC3C6FZ0Jbb+VJyfN0rUz4966N7Dm2vg0eySVsOBLySlQ8pQoFJB9welb9CeyhLjat/T1rcJPDfDV5PheIWER5zaUtrkMnQpCynI848qjjqDv61hLrwgvh+OJFtlquURP94sp0rbHYkZ3HXcVw82myR7R3NHq4Se2+TxDqFIz39Ksiett0hojGe9Ro8pl1BLbqF464PSrLim06lE7DrvitJxaZ1rMkbg6vb33r1srKgrHSsbaS7JRrQh2SRkYaST9OgrYWbDxPMDSodlfQ0o4U45hAH77/ANKnZJrhGKeWC7Zi3Vr1qKlGsFeHkIbJDo1FJHmGMV1WP8OZCkJenXFppvGV6MlQ/wBKwk+xcI2y5GNGbkXOYMqU4sqcS0B20pGDq9/es+PR5J+jVy6/FjjbZzfh3hmVeZyH5kdSYTqglkKCgXV9kggH/wDN66MUypEV5mGtTrtzWmzxVwnQ4tuOg/nOFhYBUNsbDfFYtXEfDzHFciBHuTAU203DgrUp6OgKWrQt7UFFIIzgZA+lbK2pUu5LditvvJazZrT4hzTIQT/fPMPDCXAME4O5r0Wk08cUaPO6nUvNK74Ic5uFJYTGtfhkQLisQW0sjQy7Cj4Lnl6suqPcYz0qEfGzbsJDAeW/nKW1EoWuQ95G0joA+01n/qFZAqiSpcy5sPMCK5/2c04sctLkRgZeEhA3Q4s5CXB1zWMc8YuyOXNCD458g8lwkjnyDpZYdOfK4hsZSvvtW+kaTLa0R33nbvblhyMt0oQnSEB5qKk6iQc8t4r6A7LqHGj+IscCBJBdakvRWHUFCspwVPKbKcA7HSSPmTuUkjaspMYbdAt7CglpSxFeLpCULjR8KdTIAGUrW5sHRsSKpdHiJK5aipl+O0qRKQ4FKUh9/DbDLyc5ISg7Op3A3zU2Ymg3LUibBnqSt8IYlXVwlSSoqV5GwScocGMbKwrtvWFVES5xLbrQX0rjWtkz5bDRbcGW/kSWnPlJXnYHG9ZjQht+5J18guPs20IU6n8xphOt0gn8t9O3zDBxisNYn272JNymxw4xc5JfU6403KDcNjfAUghaUkgD32HaoLGaKXIctqQ+qOiRboy7hIS6HoClSXzhCdQynKdQx7Yq4Y6lTXkuQ5TirXFRbmTpamJVKfPnORhXTO/WosW4x4cBVwlyXYbjy1XqUyXnEYQk4YaCHUkAE4OM+1UxX3rfD8U4Y8mayhVwdIYbKlS3jhpOptYOMHPTIzRAkIEQ3ie5AlNxiFtWSK43KchrAG7qtK8p6dd6kMRxd5Uqc268IkuWWkqMRmUERIwycKQQcFQqMpV0s9hbtyC4qQygwm9alqCpj+7isLQoYSk+vWobzCFxI1ptbELmv/8AZMd5DraVltHmedJBSTk7VYgm26StUdF1k+GSqS85eXmy+9GPKbGloaXAUgZwQKtx8xbAm5Tre4qS0w5cnnEBh0l5/wArQygpOcdO+9eSIzkhyPDCbnEgzMrWkodU2iExnoUqUAFKGTn2q2UxrpPjB2bEd5jSrzMaW8jIQjZhrDiBvsNs96gUR5lnjW61rZcjSGpUVhqKCpt5oLkvEKOrZQOAelVzIdvbQY0AxvELmNw23W5KBrXpytSWzgDSe5T6/WskLfJYuaXpXNT+HRvxCUhcVRQ5LdyltIU0rOQCMbdqsKRJbuuOfGku2pgRULEwJKpb58x0PJ7ZPWlEUYhiFKPLYEGY64sOFKwrOtKSQpffUBsdhW0cNfELi/g9QaZfdmx0EBcCUCVJHuD/AHYx0yRWOEViRc5LEWEtARpssRSWUnSBu85qZUPffFRHo8O5Ti6ZMyI25MLUXlyHEBuIynzr0upIKSRjBJBOKpLGmiUjv/CXxo4a4lQlmaoWiYFaFIkLy3q9OZsAfY4rpLbiVjKVBQO+QcivihmGZMFqYHSpC2XZSNSEgMx0L2UNBKU59cYH8uKzFr4l414abbetl2lRmQAsBWqQ0R/5gOEo27p2+la0tMvTLXR9hAg17XBeF/j66Ahrim3tuoJ/75Czp/8AbjfFdjsvEtl4kgpl2O4NTGj10HCk/VJ3H7VrTg49kqVmZpSlULFKvm61SetVKxqrzAoDyrb7zUaOt99xLbSBqWtZwEgdyahXy92/h+zu3K5PhplsdT3PYCuA8VfEK98TqkML1Q4CMFMQHGseqz3PfHSskIWyrZsnG/xZdfectPDbnKY3C5w6n/o9veuRyHX3nlF9wrcV5itxRWUjoST3Pt96ktNpLyUE5KAVua1af6egG5q27HS6ylOQHXcqUB1UO4x12yMbb71uwgo8mOyEDG0KLriEMpHUjIWR3GcZxnb1Johbra0jnspkOpIAGPJjc433CRvn+barjsQqabcLbigVYZKk6E77A5PbYnPYfvVgKXHlFKXdbykDLixkNgbjOOmDuEjcnc7VcsSkrQXQ2l5DbDQJyMdSNyfm3wf/AHKqQkhxLbbjS3F6y6sqSpRGnz/qwBjKQdqxrL6sBtt5JabXlYcJ/MVnOk5OD6q7DGKlmQv/ALw28HFO6UtJDQ1K3ykkKzupW5/wgUK0S1+JdjL5YADzwTt+aRvpz2QMaT/81S+lt6O+tpa5bxUlpSs6whOQCSs4QkeZXTOM1bQ0gLYbbLsjkN6twXACo6UnzaUjotQ+vtV5BlvojoylS1rU/wAvIfIGCoZQMISDkftQUHy8ht6ciSghKQnmEa0ZONypWADlQBwP0ivbbEbTdA5reeaip1IX+YpK1EH+UdgM5SD8w9KJUh1xHKUpx/xBKUqHiHBjV/6E4A/bHXFRbg4o2me7KKgtKHkoU2pb+kgBKQVApAHlJGPWposfLPxc4idufHMtTSFISFgKB17q6EnUe5wN61bh21i8XBlLrLjq1LynS0XVYAPRI29OtZOVGcu96lO5W+8V41BCnN8YBzskeZXT2rrXCnB6Y7zTa22m+U1kJffK/MVhONLf+FCtj2pRFGvR+D3oaXLizHbafbWA2hyS2lflIbR5Eg6fMpR7mtzft14lW1C7BNdZu7C20MqjAkBJXgqdcWAVBSk7fU9K2u22aR4a2LaElCHHm1KVFitsBIGt/AUskntgnr9qlotC25fNlZfWhqOnXMuKFJGpC3MaU9Rjf2NSo1yDT7Tx1dOLOHvw0w5DFxYlKD7SncRuakhJXoPTPrvW72a8TosFEpiSTHQtSXHHlZEl0HCktj0ByM/TatG4p4bt8e+tXi2yLUiI74O3vqjRnCUhRJ1pA2UdsHfJ2rfbTELrpQXOS1JdZbL8lGVsrcbUCWWB2ylBz1BFJxjNU0ZIzaOgWb/hTjBbaLpamBPQnTqbPKWfqB3rbYnCHC8RgIjWKKo9Ct0FxRH3rh7PNtK4FxbRIh8wKUrnAl55wEhatIGUgEKO/auiXTihyHZW7RIeZcny9CENOuqjlxKxkaHB0VjcnsMn0zzHoYbnwba1WSuzcJd64dsTCUSJcGGgHlhtOlJB/lwO/tWFX8QLM/fEWmGxLdeVkqWWilDSR1UpXYDv6ZFcwfXdoUwJfvk9gOEvK/FGhNjaflK0nG2o4QjPbKu9TWpN1lrEdduD8eIHIyH7JIQ6nmrGXAQcEobb6/4qzx0aXRiedydszd84ufU/JauLqLbHbUhLiUuKLgSo7FSdgQfX3FaRxLxVL4bVxGWJMtEKEgMmXb3228rcIOkJySUpH6d8HvVJvTk9q3SXHH7s3Lncltqda1OKjxmB5QpQ9caiMdh0rnUaxQnkruN2chvifOeua0Src80EMNHy4UDhKVnbYb1txxKKMblZq3Et/cuVzbTAt8owYCAsKmMr5xdV/dtKKewzqP1qdwN8SOIeC3pNsVdol1tSVeDEa4uOHlOu7uutFQyhad+/Wri20wbUJ6o0HnDXdXuVMcbPMVsyjB6kZBA9KhyLXeIVrwNbkmOlKEttTW3CuU/uMAjJAB39KOJj/o+i4M6x3/huK5w3dWZ1slhu2ocJSp4Rm8qfMhCdygkAa+oq44tyROYlIVy3Y8ddzW2tIdUkK/KjtnOfENAAEEeZOxrgPD8q88DS0G0IusRRcRbUpVEbUXR1fOtGd98ZxuK7tZrxZb6hy7MlPh3JPOQ2hKmWwzFTty1qGWnNeNjsrJ+tTVk2X2Ibb10dj6ghbaWLS060vmhxB/Nf0no+31yg4UOlUw5bamW79IRyi49KuDbjTmgaGhy2UNuHJTkn+6c/evGUyInDeqQW3JEhJVzVgoQ7NlqwhDo25TqUYOsbVdfYjRlJs7jpVDyiA488kAoYj+dxL6RkLQpZ0pdFKKmOvkeTG4HNsUhrxBYQwpxJCB4yWrKuYhz+6WEZ86cg5q1CtLsuCxaoq3FJkuptjDioTb+mMxu6vW0Qeoxn0xV69zpTboQ9GlvLjJM5aRGQ+41IkDQwy5qOXEBGCnG4GOle25q3JekMsJg64LDdoi6kO210vuburznGRvk1KQJ6lJlS40NUiKWp0gy3W1THYxTFjjyJwvIwTk9e5qQUuSJUZ+fapi22+ZfZRVFYmICTsyjUjCgANOx9avMRpUqVclwpVybiuvNWOKlYbuLXJbGXV9ladlfU1ahOM3GW9MDVoUi5TChsJUu3veEjjqAo43xUohkRJhR7ug82EHbVDMlaEuOw1mZIOEoKVbZSCMVKchPsXGWxGeuiUwY7drjKW03ObU+6fzFJIGe5P2q9EmSRbk3K8MXVtqW+7eHjJYRcGuS2NLIJTvuaxcSdabbambk6u2tS22XLs94Z5yC4XnRpaSUkYyBjagXVkiOwp253RENdpKVONWSK7HfchLKEbvLwdjsCDv1qtpx27PSJUuFPci3GWQhbjDMxLcON7gg7kVZW7Nt3CyW4lxmPSI7IaSHJEeWlcuR82x9En7VZm291iIm0QVpQpaW7NG1W4BRx5nnPy1/XfvVfYfRTAchsw1XiZETHEp5y8SAliTG/JR5WUeXIGSNqojXFdvsZfVcHVTmgqc4hyUVFUt/ZpBC2+qUnfNSZ/wCcqPEU5yIctWpwpakp0Q4+AkY19FKHTarap8t65MhS0c5pZlupC3QFyVjDLWCvcNpwonsM1dE0RFobgW78NhSWXZuBAZc0MrPOcOp93ISOg2zUeSoLgt22HIbajPtcpK0pA5UNsjmOHCgMqVt71OYdVInpWi7tNpwuMy4XuXtjU/Jype+flB6VctzKpMbxzi1hiSkvrShBc5cFn5EeVzPmUMkY3zUNh8GMffTJnchwxmWuWiZL0kAojp2ZYGSd1bZFVXAPvSFNTmXgyy4mZODC8AuEYajIIxjqOnvWSbaXEtq7ndlthxaDd5rb3NZUR/yGfOFJx0OD6d6tJYetVucmz4q3ZMRP4hJcZbS8h6W6MtNZZIIxnPynGOlVJXPZh1sJ8a74mXJQ8wzpkyglLqucs+RlAIAOMjYZO3UVKgy7rw9cnXbXOcZuEZWFusvFCM4zgrWQScdU469M9avuRza7S6/HkpkuwQl5wIHNDk53ZKVaQFjSD0Uk471DlW9q32Ncd5tLpi7jmkLRJnubjCh5SU52AKSOmKNJlfR9sUpSuSZTwjJzXh2qqta444gTw7wdKngp5xHLaBVjzHoft1qYq3RDOPfEziKfceN3YKlaLZESAy6VAocUNl6k9Ou1ae4jXJKNCVa1ghZVryQM6QPTpucAVAdlvFpa3nUlTSFPuFZwFnJIUT03x261kJbSwgrUW1tKWP7tgtNbsBW6jurft3610IY6MTIjLfiY7ZaU46h1anHyPlGMnBUfL6AgZqppl5wqeaYKvNyQUEqxvgfKBvnURv0FSkKdjpjL0BoAJ0qkLBIy1nyND6bE1SfCqZYjc1LriEKcLKnVvqTgADyo2GVLJA7VkZKLS0tIlgyF5Q23s1lKOueqUZO6UgbnuajuwHtLTDbb/MWS+8ogtK9D8yvmKiEj0Gam6ZKkvlpC2mXXSgLWERUKCVJbGdyo7hYNXFJfUZy4uFKQgLSqIyClOEFQBcc6gEjO2+BUFrNbMNSFuFrCYLBKVaVp0r0/MkHUfInoe6s1Wl5YHiZofaOeW2lKcq8wyMb/ADqHQfpT1xWUeixkPNQDJI0thS2xKCy4UEJQnCUHq4Sr6CrAZZccenLkvKQ2pSWnAlZOnOlbify/mdX5UnsKlKyjkRVOgxiyqclbrpJ5gbBCU4AWQSPlSnyp9yalcxt1xx9SVuNxEHCAlxaUqA1qGlOlOEpCEnP1qyuPLjayrCprhCA2tryI09BuBhtsbq9VV4kOKKIqXm3GUFL7ilIClK3yAd+q1gEj+UCrUSmS0OSUuQIKmuUEpVqaUrOlWAP7tvqcuKIyd6g3RszLIIZlJLspKihEhDaEgHUQQnfljbOTvUpDrahKcQ66+dCmm0trKdZHfDaRnU4o4OdwnFTPBrbDURuO0w220UKS7pjpWCUtj1Uflc6+hqWScR4d4KnxuKZke5xmUuNyGziWrQkhS0nZpG6umP8A9rqjVsdiWyYVOzG9LadXIQiG0RyVK7nJOV/Wsu2xJc5dwfWA68+XVKixQ2f1K/vXP8KRuB3qBLYgeHn58M9IKi0NaFznidLSNiPLnKjj6YqECjwVpS6iM2YD5bZdCVAOTD8jbYHp3O/1FXyi3iTdZDNtaShEyRp0WNW4YjaOp6bk/vWbSmY7dUtttXIoAG7i24KMqkjIwN8YR39Kwrz5VwxMddRDCnGJbuo3hRAU7ICN8e2PrVwXdL/IajTGL9Kb8MjLbcNLLeoR9QGlWM4ySK1KzP3mzxYNtkl2FJmMZQ0wwoyXFNL5rKiVZ05SVDI9PStvnpZVxEw0mPbsGc4CVXheEpbjaSd9tOT1rB3ltTlrcuqWoMWRETCCFm5qIbAJSogjfcKFQDLNMljimcYrLDUhx9M2Ou4zNT0hLqQtQDgylACklSvYmr/i2GWXZVwMxhp8pQzAubRdZdaVjyoc30reXnvkIHaoNqhLbix7Ql5ASpscyFdWwGZKiToSHsbJKUlZ33AArJPvz4gMhq13JKGjyWG2tExl95flCwCdlK/T00JHvVuGyXdcFLzDliiuykSXLbcHHNWmO8mVCdeGckJJOlplPT/ENq1edcG08PtrhNWttlEFw+KjShGXJSpeNSsEnW44em+QMVsjtradkLs8RhbzEtksqcVAZZKGU7yHAVKwMbJBqQICGp7DLdhkNRobabi8w25FQQR5IrQ/zKfU1YmTSNDasca3Wdm2sTIxlqQm2srF2cAU+75n3thjyp8pFTpNjYnGHa4M/VDmOeGTyr3pUiFHA1/Mn9ShXQUwZ6Lq6WIN5U9BR+HsqSuO6DNf8zigMdkk/TFWG2GJsuYTEnNx3FCzRedam1aWG933Mp9d9/eqOSZVmof8NqkSoxIu7bDmq9SW2ZMeQEst+WOjB+m9Y25WCYzNS5OLyk25hVxlCdaArXLdOG2soIyMEY+lbhEYsEpb9xmtWpiPOeVJUJNsejhMOP8AKPLsErIA+9U2tiEYf4q4Akvly9yvw68EEJT/AHDZQvcdsDrtUItFHNnbAYdy5MP8Ifdt7KYbTkaU5ELkuQcqVpUCMpycjarUOJdIt3nMx4l0lW1tbdobjoeRLYkhCgp1Rxg4GM5G9dNVbrrZuH/Fy3LmuVFYVcn25kNuYlyW/s0kqTvsD9RWs3Hh9NnsimGW7A9MiMpitEIdhuqlyfmxnYlIOKlr6KR4fJs1lvLfEDcW4Q3A/F5i0IdmtFCVylfltx3Crry0pKkL/c1PShmK4uW62t2CG/DQQ/51uNoJJiugdea5qUDnoM1ptnbVwzcBZLjFuAsr/LtCSHkTUJdxqecT3STuAromsxxDKaW/E4bkTYipUl0MN63ilp9AGz+tOwLTfk1DqckVFEtpEW3IxKNxmqgy1JLt5eRMdcivJ05DDfM3CgD8vbCa2iBKm2bhhEm4s3ZpcSO5cHUrQiey5IkZDQJG+AD0+lQ2IT9whsRI0ieY1xfLy0peZnNogxshKfMdWDjO3rVUlbhlxxKTCYQSq9Ti6w/DPLAIYbJSSN8DHSpAIt1ss3LiG3LmxIoiIVGfcgurlyDlasKwkkA4qZLjTGLYLRBm3FxSkt2WLqZZnIJJCnzkHO29WHps1c1tuS2uaLeg3N8NzWZIXKe2aQUuAEkZG3XaoioyEXZyOLfqcgITDazbUkKlu+Z1eptYyUjO9RaFWXZ6EOLTbGREYanPpitlDUiKREjnLiyBlOFKyCcVVPuK5z7DK3VliQs3OQz+IhYRHa8rSfzEYGcdD1zUNuRaguW+h9UaGhoQo6wX0aIrZ/NXuv8AUdh7navHZcltubPdbUlbzjJTH8cPKDtHYwVbjbUfShYrcf51yjOOw23H46VSnEOsx3CZb2yEEjrpTg46jFRQxHXKU43b4qGWIbjbcpphHQH857b1PlSR71kJNjujVvfjsxJ8uVImIghxpxp5K5CwC+6PMTkDYewq9OiWVb7FvU01F8XPRFQmfZ9KExWOuFJOwJzntvUURRjfw2RHs0i6SLU5HW1HbeLHglrS3nysMHB9cKPqanSYn4VbpLbM21uym0Nwklxx6Moy3zlxWTtkA4wKniFAul1txixYK2pU126vLtU9TKkssjCEqQrsSAR9auPLlxbpAE2XdmERmn75JbuMMSmg4vZpOU7/AMvfNSQrLdxtkpm0v2mDb7kgPLascVyLIbloDYOp5QQRntVi6ps85SbYHrck3GYIgVNgKjLREYwVHUjsSCK9RrZuyHI8eyyX7XAKy7DnqhrVLkKwCUnooZH7dqlKN0N4ltRGb5/ZmWrLFCXmpaea55nSCeu2c71SrLEcpjXCXFYQ64y1MeXdJCLfdwsJjMjS0jQ522yB+1RZiQL1DVdExwtjN9nNz45huFWMMt85vYkbH61eb/CrncJqpaYjaJspFsipu1t5Q8NHTlf5iNhuD3q7GShCnblJMizRrm8qc83JHi4K4jAHL330BR23xVkq7Ivgx80Bq7xVXdp5lVrSblK8WCS5LdP5aEyW+uBpxq6dKtPxZESWHlydf4ejU4t8JUmROeOyC6nKFgA/rGfcVk4S34VpXenoLyGpOq9Sk2Z/ntuHOlhktK6H2FQMvQoj0lAaNzt6fFyExmyxIMx/+7bVHUcOBIPQDtUEH19SlK5BkBrgvxav4unGbNkbcIYh7LTvhSjuc/TG1drvNxatFjl3OQtKGozKnSVdNht/WvlqHPm3K4ybhPYLrzinHVskai5qBOSO4RWfBDc7KyRbWqZyL23rLi2IXLaUzpKijQVYwdkjf7VU4pIUxrKlylcspQ4+H3CSwOnZO22T0q1OSwqy3wvK0IS0EI8RhAUOUMYQnc1KWphqS1HYSwEI5aiCyWEbNpTvnzK3Py9DXQ9GNkcP8y2tFL0ZpJ5IUmMgrcwQtB1OHYDsQDUiOtTbqfIG0jQSS8mKgZJWduqvlqAgLd4WZHiZbraUloYTyGEqbfOAB+r5tqvvc02q5PoSpCm2iopZaDzo8qU7rVsD5u3SqqPBKK4jS/AwuWmOHStKzy4ynnBsp1R1K2/UKqkpjot89c5xrXlY1TpoCchpAH5aNup6VfnoTHuSXJ63RhD6v7dOCE5CEJB0p9iaivOQTbLkmH4bnLfebSmDE5hGp1tJ86u3+VW2gvQ5HLvbioQkSEoayPAxgygYWTs4r7b1badUiNbUyUsNNqS26tuTOU5nQ0peClH+Ig1Mn+MD7inYboQlrdU+WGU7uqGyE/SocOS4lmAzHnNgmMoKbt0DcnkAZ1q+tTdFWeIi5ekvuhtzl+VXLivLGEIC17lX6lEA14YNzjpbilxwSH1HW4tkJ0KKdTqzlfVKCEj617MjpTBmm4tSVhUhxOu4XDQjBebGClPtsa9WbIu7r0uW9ZLQSBGhuSN3JGk7nvpSBUWWrgtIQoPBhCmEsMctYS4oJSDj8po5c6JSCs7bE1abn/2Vx2POWlx5QbbQ2tps4PkbJwFKzgqWcdt+9SkNvPWZbjdumqM15R5nhmI6fzntGMkZI0JwKrd5z1xQhssRkJTqRzrjuguK5SRhtP6W0nahCLBEWTNQhlpTqUIOxbdklWSEpBLmAPIhSh02+tGnZRt0RLjKkolPNr0OTERhoU4p7Ohvf5UJ+9W0pXOgrfRIYWuUoBAbjPvaUuK5LYGo4OGwSPrWQbhSHpyGYSJxS00paPDwmo4ytQYb8yzn5Ek1kSol9EaN5p7kkGEAgMk8iE5JWSG3Hicq2JJIzVvws9dnhwibhqdMCNgW5pCQFKLqgMnr9auyg+u1SXEyZYMhbhZ592Q0ValBhGUoG+wVt3FWJv4SLgwGjZyIji5ekyH3g5oSGGBn3VqIqNxVWW5Crq9KU/puSsQZska4sfdTjvLGBnp/lUDmiNxNd7fOTCSy2ptlbU+GhguNBCUkJUCRrKiN+m2etXAxY3Lg/HacsLyUBFvR+W+C4lr8105JwNSsJrNwoojy5DDrF3twL0Rpcd6MJLKXVLLqkp67AEHc0avoypUbdbvh/IZZjSk3gIQRrctkpPNaWSRpbLivkSRgbZ2Fa/f4sSDxrcI0I2WIliEFtxm47roEl1elRIBxqCdh7Dauj2Pju23bhSVPeXC1RVutLJPJ18v9QC9x0/pXL3LytSJfEj1wUC+3+KlhNzbbBQnyMN4SNiFHVvisOJy3tMkkxocd+8zgh6KppUtu2JUmyLITHZGpwhXqeh/1qNAfT+HrvU1NvPiVvXZxMizLACG8oZR06Z3/ANK8msOwOHXIrUwrmFluKlab9jMmScrXj6bVImQY8hxq0Qn3wxJmM2tPLvySAwyNTnXsT9+tZnIxt3wY4tqtHD/MkMWQyWIpkqLkF9pS5cg4QCR3SlW1JMQQLKbXFdtIfQ21Z2Fsz32dTrp1PL6YBxtmsqrxc67QFIkXlDDsh67PpbuTShyWQUtgg/TGPariTd48uK/Kl3vXBgu3R8yYzUkKfeOEA6ewGKqWrgiz40l+Oi0wGrqhudJRa2fBXJuSBGZGXSEKwTkjNWrkqFcpjEW4NKbizZSnnFTbThKIkcYA1IGwJG9W3kLZu0lkvWdTtotyIifEQHYxVJkEat07FQzVbbSnrzc41vio0NpZsEb8OvH3eISv759DVk0S2iGtuy3G4wG9VsaClLvcxuJMciK5achlvSo42wMCpRRcvHR3Hnr0r8PYVdpSXC1cG1SXdmkEDcjcbVKQoz51xekxbpyJ8xMJKpcFElKYscebzJ7HHb1rGWxVinJ/E5v4Q0qdLeuDuUuwlhhjZtI7YJxRdFGqaI67e0m+oLzVodkWhkNAusuQVuTZO5UceXKc9DtUiPAcXf7hItzUpTqEoskZyNNYkoKju6tCV42G4qVAMiDYm7oqVcFqQ27e5CY90bfC3HDpZSQvfAGNqtuQ5Fn4bJeddTJhRQQqXaUq1SpXXzo3yAetSWaTaLSosKe7KddhtoZeWm2RluWpaCmKyMuuFbR2zjBI9assyoYjyri887DZlrMxaW5T4SiKzs23haDso4wBUqXAagWw2yBItgdUWbO0pXiIxGrzPL7jPUHapS2TMkRbVFbZWxMnJjpTHvZGmJG67EdyCaMJUjBeM5VvkzZkpp6e6Uy3kPKQSp9w6WW92uiAckVcdgwkMs2ti5xDIelJgNOpltoUHnPNIdHkH0GelbSPGuXG2SJsS/IbBkXl1Tb7byNCAUtevoKjplpiTI7km5gLg21yctF0tWQHnzgbgdcHrVCSwq1puD0C2QRNMeZP2MWSy4BFjDpjGd1ZP71IkuPIulsVNmPtMLdfvcpE21pWNKBpayU7Y22+tWTa4i7tLTHiWKU5bre3b21QZJjLDzx8xx67k9e9SU25/wDFrshr/iGAlTseyx1NvpktpSnCnNt9sA9PapBCRodu8WaIVjmLt8B26OKiPqjL575IQP8AqG1XFJudukvoQzfYT1vtqYiV+WY14iQfNnr2JNXUyE3m4SXZFxsk5m4XMspTcYKo6yzHTkgqHY49Ki2iZoiIvPgmUiTJkXZ82y8BILTWUtjSr3x1qB7RU9+Ezrvc0KfscpYMewsGS0qI4UjCncKHToc/XrXlsYMu5zJMIzY7Fxn8hvwd0Q+kRY4ycBZ6EpAr2NLu1s4ZZmTY9/L0eG5cFJejMygp6QSlsbexrF3RmDbeGnYTjMJuS1GbtrfibWtol95QU4dSe4Gf61KDZMjyJr8VN7nmcUzHX726qVaEu5aa8rIyk9Ce3tmrKXEQLTz302CVJiwnLktstLhurkSDhA9lAb1efttulsLtlnbijxMxizoVAua0KU00ApwhC+39M1IuTrkmRHtsq4uNt3G5c5bd7YDqPCxhgfmpGwyNt6khkaUiRa7fH4ZLj9slLYatrbNwV4mK889hTpSvPkwnuSO9X5lsRz12m0GXaY9weTAZchrTKiCIxgurKOqUlQ9KoRLdjcQSX3mzaHmkH+zyGjKhuypOwKSD5dKMHt7Us9rZdmSHbS0hoE/hMWZZ5gSlTKBqku6FdCdx060fJCVIXFTNwv8ADbcas0mMtarnJQypUN4MMeVtPYeY4IGKi3IqbgxJl5dkNxGnhLuAlshU5svbIXGcG6ggYGd8b7VFuF0mOsoVIbeekX9fJiQ7lb9KkxGc6U85JASFFO6jUu0Ljxm5MqYlxhEZRaflOgkrgyQMJjtnchKzsami39H1tSleH5TXELHNfjBfWoFhiWwuqb8UsrcIQVBSE76FegUcDeuHF0yYSZzQkpedKmofn5ZQd9TKj2T1UT9K2f4oXZ++/EA25lta4xXyue08AjlNbqCh2yo9fatdQhpltyciKqRzEBpUUbeNaO6UtH/xPX0ArfwQ2xMUp80RpclDbF2hwER33DJLaEQm1OqypgEjmHp8tXJsya7Mi3KOhuOp5HLPNUJEjzoBbKcdMFBHtvVx1+Sq9yBHYUUKRCWAH0NNjBKCkgbrIB61jWkv/hfKhvLQ/GOWxARjKUSCMKcPXGetbBWia1CYT4pMhT6nTIU82ua5qUErSlSsNjZIzner0ppl2zSRNKCXUpaSp6RyWt3EpBDY36Dv1qy1hpTvIYjt741uK1FxQ6alE74x1zV1l6K8yyUKZcefkxklbMNUhz+8UrdRGO1SiSXKXaE3lbjD1rS4EzRlmOuSrYoHfbttVma48tmaS3dnUuSHAMqRFQcuN42yCM96kqnTlSdTMa6hHhpLitCW46MOyAnc9ulRltrkTmQ0nUSpyQdDSpRCs+XKleXJOAf3qLsJUVrP9tkqiptrOBnWgLluDC1nr646+teOsTH2LbHlyLu8EsK+ZxMVH9wkbAb/AKt8/SvXok5qFLUJM9ljmKj/AJjzUVA0hLe+nc+Zas/SrKF2/wDEvGIjh3ksOOa2WHJhzkeXUdv0pH3qsmKtloJtrbZZQLSl1ctQGhC5jqsyEkAY2J8p6+9S25Ly7ypxti8OJCGcFvRDGNTju+e3SjZntNQorkWUkNoLikrdbiZUMgHA3+dwn6CramlSIzobRbXX3nyy2lRdlLUD+UCexGAtQxRFi23iNFtwfiWpC0BpWuXMVIWNLS3DlKdt9Y+5FX21SIzdxksS1IMdKR/YrZoGW2dhlfTzuAVWpt9+6BLbktEVtpbmY8REbSFqxjUvfGhvYe9RHExX4bDs6aFLnv8ANeTNnFR0jLyspQMYICU4q6KtE5xmTHMNMl+44jgrWJM9toflNhKRhP8A5i81CddtSI8+WHbWt1lRQ0h192So8pIbSNvVa1KH0q/EctibhIloTbyWWm0K5dvceVqCS8rdX+IpSamMC4Ih29jlXvSFa3tDbUbAaSXV9f8AzFAe4qzdkmPxHiTYzEBsKVFBWnkWlSs8tAbRgq65ccV98VJDsyGiRNEfiNcaKvQFIZjtDTGRsP8Aq5ih+1XWVSFTXHZsV7DKENqVMvCUpJQgvu7J/wART96xi223bNChykWXD/KS8p2a46dyqQ6SB6jAqoL8WHOQLdZ7l45pbrjcV0XV1nw7ri1c94K0ebONIBHQ1lbCbgC3LjwXA27eJUwCBdtWEMoIHlX061g7LNRH4oZkql2WOuNBkXF5bDLj6FFedKXEq6YGnBqU0hMTgUPBnht51myKe1NuFgqcec9P5jmpSov6KmpFyZ4IYkOwOIEum2SpJC0svJKnl6Rvjp/vV2429BhptjkW5qdcegW4J/C2lbABStx9aqnW9SDDs5tluDa1QbckC7kbJHNWNunb9qlFEx692xYtKghc2Xc1Bm84SUtJKUHfoNvvU3RBQ+tt28W7mRpXLeukiaoqsYVhthGAcDtlIqKh+IzKiuraQtUS1yJpQqxr+d5elO49c7VeS1cEhYFvnNmLaAja8pzzZC/88GpzUe4Sb5cmkW67KQ5cIttRyLm2saW06lDc9MgVW+SEjDymLIqbdoebCAzFiWlsSbc6ydSiCoZ9amRIFsn8QXNyN+GaJF0bipMG6rYVymU5ICVHpkVKt8qapSp0hHEbSX7nIuKtSG5A0Mo0g7ddxWNh3BiJwoxJuL7XNbt8qesz7OUJ5jqsI8w+pqaLEy0InrbZuSnr+wmbcH7k4tMhqUlTTIIR83XfFQITjkXhuHcZcyMt1qNKu7v4halNqUt1WlGVJ777dtqsSmLVE4WcjxkWLnR7YxCT4aQ5FWHpBClEDpnBrMXiJLFuk2+Cm+toelQ7SgRZbclOEDUvue9CDHoYftPB6jEiWxb0O2obQmDclsKL0k9dKv1EGpV2buMa1v2pqLfmwUxbM0OW1LSM+dzGBk+9SboVS7hBhybgytM68a1i6Wopy1GAG5AGNxUdp1bt5tMpqLZnipyXd3Uwp6oy1BOUt7K+mwqUG+TH3hdouUpq2uqtqkzbq3GAm21cchhgebCgMYJG9S0NwJ9ytrUIN6ZMx+6vC2XYpHJZGlsYV/07ZqU09eYsuOpTV+aNutDkhSkcqYgOvq2x3J3qDNVbTdroiT+GqchQY1pZVOtqmlFx05UdSdgetLsR4JmJ7U6HJfXxGgwoL90WlaW5QDrxwg7VDcS8zcJDb822OLtlobioROt5ZPPkHKtxtq3/AK1Ijw7dJut1bgx4KRKnMWxtcC7Fo6Gk5WQlXbapFp8e86q4Ke4haROu7spWoNy0hiONtxnbpRk3bojGEV3e6CDAtTyQYtljm2XItK0jCnNIP3yPrU+G7cH5kl9xjiOOzcLoG0kqbmIMeMN/fGR/SsbBmhmyxrlNl2p1aG5d3UZ1sUyoFWUt7p9zsattJetnDSEsQIBdh2guBUG5lv8APkK6hJ6nBqpBIiXO2yY7VyubsJXjJki7uC4W1TJLTYKWwVD36VYtbkGJYWLkwIyXm4ci6rVCuim1Bx0lDflUcd/6VKubFyiWKRDjQuIGnBGjWZvC25KStZ1OZ+xBq3c0wZrwtUkp0zbgxCSJ9mKdTMdOVeZPbOakkOsXq2cKKZbevKno9ubjJGtiSC/JVlR33zg+9WbnbFtRnLO0gFTz8ayNmTZycJQAp05R7neiW7DPvttCTw+4h2c/c3UpccjK5TI0oAOcDp0q/CiuIuEKY1EuKlx4L90cMO7JdCVunCSEqI3xigIz6IM+5Q4rbliCJ9yLpClPRh4aMnA9B1TU3nS1Xi0uyIlw5SDIvcly3zEyEEDIb8i+3THWrEvxsO5SWje7jDVAtjMBKLtED6Oa+oasqSO2e1eiA5Oul15FoivpelR7M3LsckoUltsBTqtBxnYHOKlIFgyIMm6xUPu2yU7b7auWuNdIhiOqkPnCUgjG+43xViU29a7y5CSZMFqBGat5j3BwPw3jjmvBKz8uQOmfSsjHnxLvIlSJNyBYuNzJ8Nfop0mPGH/i4GRkCsC9GcXZCGkot7t4fKuS45zoTwec0DSf+WdCf6+9SF1ZLTcJdh4STOcj3WzuaF3ZfKHiY3Nd8jAxg6QAem3SvHmbcxakWdqZw6p5xTFpyoKZWSfzHnBjoVZIJrIS21puLLbNsnQI0i4FWq2SA9HcjxU9NBOwzjbFWU3Bx3iKE89JmGVGgqmMx7nbkhp+W+ogJKsbFScAb5FCsjGX+cuFMkGFaUx4rJbcW05IL8R+K2oFLrRPRCcHVp3JqSoR7e4zdJ9wVIZt7htsu6SEjlGA+MtFho9cEgA1HemLXOGu1KWI40zrE6R4e0tLyhaVK9lELwM1XZomUP26+3Bme5bdVok3JwgxmWHBqYcZT+og7Z7VITpcdn11WMv8/wDDLDJmgq1obIQE9So7DFZOuY/Gi6KjcHtW9hC1yZDn5aGndDmeg0+u5/pXFgrdF26OESJS33ZsgvxFLmPCKzLHl8iN16k9iSev1qYy7Ht9rdmznHWrczsNIPMtxOwW2O6nD/SrJUiI202X48tKEGM0tbeHFfzhedgrJVvUyOktzY77khLS0IJtz8oAsJb6KL+f1A7Iz9q6iVcIxNeyA+5dU3ia45CiQnjCjOBmGwXl4DgIWSTgHfJ9+tSnWXW7i4pL0pySh2QlxKyCEZVkgoGEp+/esGtxlF6nKbRIgs+AK2Y8+WW1OJ5oK1EAZIPXHpWZkxYjSJjzjLKW1ZUW35XLRuhatQR1IO3WrUCpx2NEmRUuyYSCQXSl1RkqyVAE6U+XO9XLdIfkQrYGWbxKbMthGQoQ2gUqWNhtUVmWw29Gdt8tKDJiLbCbXCJAPKS4POfdJpKLrduWp23DWJwW2u5zcE4dQoHlpPXCv86gglx46PxpA5FrYU5EYb/OkKkrOXFqOw9wCfpVtlTAunOuMuK7ySkJRLkcoIShJcVhCeg8o6+tetrdRKU2JDUdKkoYQqHG5eyVKUdzurAPb2oyXBZkN8qatcpayF+CS2VJeICTqV/5aSfqaFvRYiN25UWEGW4Ti1KEhwtxVyCDu4RlexypaQfpV8Puu2tlJZfBlKCtK39IKNYyA030yEAfer8l9+YgcpbpUrypbeCnMA7nZBCdk4PX0FRXnW2dREuOgNYZaSHxGKVE6EnCck+bB3P6TVAlRKdYmluTKYYAdlOIYYKYoG5JSnC3FEgFRWc4/TV1aHoy4jbr8pDLLThBcuCGwn/lN7I3JB1naoyWLJDlR44dskkx+e7+YXHtfLRykDJO+VqJHfNAYsdqVMiR0hUSOGm3IVsKhqQjRsVeri1D7VKJIaPwuUp382Aoy3A00fzZatGeWFAdMhKFH71l4yUzLspEVFwSCzoSiNaktpSp5zr5h/4aBiqm0TYzcSKiPd1FlhQCgpuGgKCQyD9cqX2qKp9bceTJLMdPMecS0uRdlLwEgR0ZSjrjKiKugSVvSLlFUlbNyV46YQDLmNx06Vr1EaU740N1HQ3GemNpfasKVLjJwXZi3sF54rUCB0whOKpkBDD0ZqPKsA5HiFI5cVb5BSlLKAc56kq/rUtmRIabuU+LPk/lh0IVDswCVBtsMoOSNgVKI9qkEFK2H+HpLzMq0R3JhwQ3bnHdJfe23I/lTsR2NS5qpJmygxOlkJYd0KiWrSUqccSynOofyhVXwxcGn7fBbl8VJSme22Rym0ApjsaldvUmrBt8iS8yHoV/ezNZbyu4IbUAhBdOUg+qgc0JSMclUpTnG90bu94bU2lu2NKTAQE4ylOlScbkb71nr1zvBO24363gyJsK3IRLthScITrV+/esJw3Blv8ACkU8jiJL1zvw5jrU5CysIJXkjOCRWxqlS1cQ2t5Vy4mQ2X5l0Wh2Ihz5BpSrVjp1qSf4Mc7LYPFMeYu42EJbVNuSgi3LKcJHLRv6VSUoMh5vxHDC1RbQxFBXFcQC5IXqI+uD0q63+JOOy2vxbiFKmoMW3p/sCcZeXrUnp1xUuHNmm83Ccq8XkpN1zly0hR0R28+nTI7VDVla9FiIYcviCQ8uTwrokXdDegxlaOVGbz37E7/arNsdjtWdq5KZ4UeUtubditD6mlFROhGP3G9eQ7lOh8MIlucRXJt1q1yrgQ/aSEpW8vSkdO4q7c1Os8OP25V4ty1phwrYlLtrUMqcWFkbUSotwjxyDJt3CTwjWOIlxm1IbCoV1KcOSF5JAPqP86nXmNckw37a1C4gZS9Jh2lvlyUPJUlCQteMnf6VamLiTL5EiKk8NOpm3cZDsdbeW46Mb47ZzVDJDt4ta02mzPaEzLu54O5KaUlOdKOvfAFQ2TforuM5idd4MafJebal3ZT2m4WnVpaYRj5k9sjFQWlWqVfLK4luwOqSJd7cTGluRVk9EeX6GpJduUOcCLdxKyi3WRSjyZKJCQ6+c5xnPQ1TMfiO3K6x3pgUWGIdpaNxtJGCrBUdQHXruKnsh9v/AAXW482G8w8yb434C0LdUIs1MgJcfVtsScnfHSrMtp1N0ukdVxS4Y0OJZmk3G0H5lqBXlSPqdzVyFGs9zvtxfjRrCpUm7NRGhGkrjL5bAyoJzselSbSiZhNw5V9Zbk3CTc1KZlIfAQ0CEZByTVb5JaI0VluXfLkIjFmdQ9cWYSREuC4qlNsjKsJO2NqqtEi4p03ZyLf2mZVzkXJXKebloDbKcJ2PUZFRG35EPhdqVJuepbUGTcFKuNoPzuqwkFQHXeqJURm3cIPsoi2N95m2MQtMSWuMsuSFZUdPY+1WKtlDVxYhcORp9xKUuphSbo4J1oUBzHchB1I+v9KjIYtkHhBbUVVuS9EtDbaPBXBcdRfkq8x0qxg7ms1e2rj+GSbZGgXlpD0iJaUCHNQ8NKQFK2JyRv8A0qi4y4s69R41ycWBNvGtSLja9etmOnG6k9siobdh8We3WNLj2V62RneImg4uFaEpS63KQcDUsb1Zu6XZk1MV1+CWpl5bj6bhaltjlMAZypOe4NI5tNw4gtJQ1ZnSXZV5d8LKVGcSAPJ7DtUuDFnQpcRTQ4jY8Ba3ZywmQ2+nmPk42V9aFkqTZE0ouN6tLjcOzPJclyrspcOetgltsaU7HHYd6vRZFxiXGC49F4iaEK1v3JRjSESE63lEJPU5zkVYmiSiTPjPzW/7JbmICEXS0EHmuqBUdSR1Hr6VU1FEy/XZMKBapQenRrYj8PnLjqCGwFKISdsbZ+9CHy7D84iZNjuzloTDtLEACfazguvKBVkgDffOa9ESyz77dwlvhiRzJkW0t6FGOsobGpeM/QdamRJlw/EDOkI4mjty7w4+V4bloDTCTg7E+XIFQbbeIR4fjXG43S2uLKJl2dTNtpbOVZSjJwPWpoLkkWmO4Zjl0ZVeYUaXd3pKlRnxMZS1HR5dtzpyKw9vffRYlXNUa3XF+PGkXArhrMOUHXl6W9Se56/vVxMJq28GqVboKkuN2cIEixSylXMkudS2e4B6DtV4seMmxrQXYN7ZElDbiZY8LKbjxUajlW2xV/WrIhFM6a/Z+FX7c7Pnxno8Nm2NxrxH5jfOfVqd846bd8mrLrbNr4jBhKYgR4DTkhtKAZVvf5aA2lWkboOVe1ZNVyRHutscmyLpaWwXb0+3cW/FMaflaTr3xnHrWLZgKReFoiOohOyI0ZuTItAS81+a7zVBxo5wcY3G/TNCS7Etsh6+tWqLGtK+RFZgLdt88sJWt7LrpxnY6QR96qjypjdruN2VanHWZD61T23JvOMWEj8tuQ3noUadvrVLE+GuTKvUyXw88TPl3AuSIymlKQynlpGB6k96t21qZCiWWDOZtcRkpCrVKinW1Mkq8y2H89GyVAYNCJcIws65wFXdu+RG375GYCWZjZBbbnwXgAmVIV7HI3x0rLwk4ubSrvKiTW45/BJkobRIrahrjOAjGpQ2GT3rEzZVqaulwtbrMp4sOri3OyREcsNMvkg6nOhQhzOM9jUvh6Ablb3bLejHk+ECrJJZSrTDifqjPqUDhau2/wDSpRWqV2fXxr59+K1wTc/iSqIUNSEWthOhlR0uB9z5dCvXfNd/fcDTRcV8qQSfoBmvlW73hm7zrjMdSmQ6FuXBcaQnc+bQ0ELHTHWuZpo22y0mYaTJbjpkNOSX1NsI8KFSmdRJxkpWR13z5vrUpKY01Em1txzLgpUlUiBzQr8QcxlHKUd9KOp+grHENRFsMypcwIYCSTs4rWojKTn5gNyDVce6tXcOuCYotrmvNxpaWuW5ACT51hI2OrGMCtxLkr6ITsrncUzlsuyrlKRbneXPajBa3MKG2pWw0Yx/Ws83NiITLfTIhuLeQpzWiKqQ5/cHGT0BydxUdpuWniY+Mjwo7TcFYLJKlIQNYwUgdyACfcmq2Zzku2S0wzcXClEgBLKmmEBWhKdh1HU1kb5ohEovS12+C4tu6OtsoQcvqTGa2YAI9f1feozYU2+VuR0RUjLysFKFHUcpytWSdgN8Vb1tuFSytTY8raQslZSAlIVlfXt2H3q+y2gOrDEVtpBJUt5tASUhJ0jzEqURsOgHU1SyzRG56m7Y6+Et8wpLTa3JZSpalnSfMdzjPsMD0qYpCEmMoJgoaSttsJ56wf5QSpfQBKSen6qhLlBiI7HE1LOE81fLYB8+wT5jkndR/YVOMqO9cVMR3USg0tQU81FSFkJQEA6nDnOAo9OtVkTRbcctyFSHgbc4GmQv5nXylSiVqIAwM4CR96nxFqzBjR4k8ttuB1zk21AylhsKz5t91rwc0SxOm25hCI84uSCVr1ykNpJ2cVnSM40JAq+xb56p8iZKt8T8tlpDinpbq88wl1ZwBuMBIxUpCith64IVMmPwrnpZ+b81ljKWgVrwB/jUB61CkNzBZ4tvejqK3ZLTLxcvOn5Pz3RpHYnAqpqMV2RvmIsLYfaYUs+GcWpPNeLhxnr5U4qlyWxLu0JSrjaSnw0iWP8As1Wxdc0Jxn/CDUpFV0FrjGQ885+BIKFIGXluyVgNtl5Yz3yVAVXESWLXb2E3GC24pcZJTGtKlEYCnlfNkHGRUVdzRJsZdj32eXHUuK0x4jTYSXnktjGf8KTWSeD9wuaEMy+IXgQ863qlNMjzqSwgkJ/w6qskSyps3N+aHVyb8tISy2eQy2wlSfNIXv27VbZt7zloYizGbstcpcdGX7mkbuul1ffAykfbFWn7I+bJPlptKcKXJcb8TPcXsVJYTkD0GaySrAzFu0Rr8LsKS1LfcSlaXVjSxH0gdPX/ADNSQyI5bIa75FC4jhyxNklS7tsA46Gxtq38o/zrGrYtaoqXURrCtS1T5SUpnqSoJSnSk+mwG1T49rZF2W6qJw/rjW+Gxkxlq0alFxRAx6bVin0R3uFYbAdsbxNnfWC5AXlOt7dQPrjFSuC8USbBaoMa2cMtt2q3q8JbpN3UuJcylRJGlJO4GelZMWeWi4yo4gXhtce1R4SC3cUryt9eondX1q4vh9p+fcose12CTyLdCtqPyVNZ1qBUenvUqPw2VcQXKd/wxblJXeNGUy1pGiO0SBjHqKWT7/yW4MAruplC38QpadvDjoUm4jOiO1gbZ23rFMR5jHAKpqmuJ1LchSJA1TQnC33tI++KvxuH3onBjEpHDEMkWqTL1Ce4Dqdc0/vUp7hNzw0OzjhxhSTMhQQDcFnKUI1qBz2yaIquF/6V3O2zmLI/bUjixsuKhWpr85LmwwtQ6n1q/IVcHr9DJu3EyUvXV6SULhoVhEdvCd8eoo5a9V+tS3uH5LeudLuKwzdFf8tOkY367CoP4e6iYw0i33ttbNn1ZTcwcOyXcE51bnHeoq2PX+D1FwuSXErcvFxS5EtDjxVItgKQ9IWdIO3XBFUvqEi73VqPOsD/ACm4dmSZcFTSiVEFe46981JZjZuc5GviBhEq7swx/bEODQwjJTuemRtUa1X1uQiPOf4juEdb0uZdVJkxW3QA2ClPy9arXNF1Te4vW5lNxvE+U1arfJTJvLcZKrdPLZ5TCcnyntkHrVdlmSywzdH4PEbSJMyVdHOU8h9GlsFKT5t8VFg+JHCDM8SbLc3WLVImnmQ1srK3V4HmHcZq7MsNytvDL0ZPD0UFi2RoKFQ562xqeUCpQB6bbVLYojx57cPhJiZLknms26VPUi52ryrceVpT5kjrirTrVsj8MSWYibMp9m1sQQIktcZwOPqBUcK2JrKXx5yCw9bD+NQ0vTYlrSfENyEhtsAq2UfWojt2td/vUOK5cIclMu7rdLc23nPKYTgDKO2R0qEisuiRdIE5EV63wxfkB2VEtbfImtvp0NgFfffelwdXNvMNiRcXA1KvC3nEXC2ZJZjjAJUkdMiqGbU1Kudnkmy2t5SWpd1c8K86yTuQnGRjIGKoDMm3PEL/AOIGF26ycwBue24EOSCckauvWpaJSS7I7S40i6WiQWeHH/8Avd3UA85FOclKSQelXmE3G3ymyzDuzYh2YulUCciQnmyDsdKjk/51SuUj8XukT8eUVsRYloabnwULxqwVbo+vWpsK3u3a6XJ2LbrTLRIvDUMLZ5kZehlOTj06VHSFWmYyY4w5dLs3KeCzEhxbS2m6205SVKBV5099zXrbFpn3q6JYTYyZFxj21sszlMlLbYyrAPY4+1TLVdHWVomXBq7wxNu0mW4EvtSEaGUnSPNud8dagWniC2s8PwZci8suPeGmXRSZNu1alLOlOSnO9XoqrZk7OxLkzDcGfxphuZeHpWY8pMlvlMpIGAonbYGoFvlOM2qJPlXCBJWGpl2cRd4JZcGolCPMjY+30q4mwiDwaqREtUBa4tlT+dCecjKDkhW6sYwTg1av7otFgl2tV3ucMqbhWpDU5CJbZyQpWCNwDvUNckvqwI8u0cFuqaszyHo1mJK7Tct+ZIX/ACk9TV6+uyYHDsuIX75HUGodnbEmEl1KVEhS+gJxv96k3C2v3aYiGzEsM3xl4ai+VpyMotsIBxkDboasvXFyLdrP4uPd4TbtzlXJ0x5aHkFLIISMLOT06U5F03f9EW7m3Xa/IMVFqnuLuqW8wVqiykNxmsnAJ23zWOadckz5LLkuLc3W4LcVDF2bLD6HZLupWlY2JAIwaluOscStROQ9Hu6m7e7MdbkR+Q+lb7mkFLg2yBmrtolstXV2H+NOspcvJa8HdIwlpDcdrprG+x6VK6IVeiUw4k3a4tOC62qNLuDdt1OkTIrUdhGojIJwCU9iO9Y63qjTmnuJ4sVmQ889IuzsyySeS4ltoFtpKkHHUkHG9VQGbkxwo3dokSMCtifPXJtjpZWATpGULGlX/wB6VCEePe7RBtUBDEsKbhW1awgxHmySXHQVJOFDH2qUhfFkwJmt8I/hr99uDLq/BxFJet+vyvK5itwNyT71LkL8ZPvdsksITLbSU36IlAQI8cDySIyezmkAkA71dlPyBe4qVr4gYYPOu60iW0scpoctlG+/qasHkv2WzSrW6+4XllzhiW5gOvPfMtmXn5k5zgnIqGyi5Zot1ejWSdFkqlPTIqh+GTmIyFIdmwnAOTIfX9x6bg9azlugKZmNRL2USGnf+xrjAjr0MMkDMaS4sbK2AHtUG4T4LjL0u4y3WWZjyrXd7dEbCVOOOZKQhfQIQvOO+5q9w9HVdLKizcQBbCJWuyu26ErSpb7WSw8650VgAZx+xqyL19H/2Q==" alt="Jeff Putzke, founder of Cirrus Cc" class="founder-photo" style="width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(13,27,42,.12)">
-        <div style="margin-top:1rem;text-align:center">
-          <div style="font-weight:600;color:var(--ink);font-size:1.05rem">Jeff Putzke</div>
-          <div style="font-size:13px;color:var(--slate);margin-top:2px">Founder / CEO</div>
-          <a href="https://www.linkedin.com/in/jeffreyputzke/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13px;color:var(--sky);text-decoration:none;font-weight:500">LinkedIn →</a>
-        </div>
-      </div>
-
-      <div class="founder-text">
-        <p style="color:var(--ink);font-size:1.05rem;line-height:1.7;margin:0 0 1rem">Cirrus Cc exists because Jeff Putzke has lived every side of public communication — and saw firsthand how much of it still runs on spreadsheets, sticky notes, and tribal knowledge. His career started not in stakeholder engagement, but in code. As a computer programmer for St. Paul Regional Water Services in the mid-1990s, Jeff learned how to design systems that solve real, repeatable problems. That foundation in software thinking never left him.</p>
-
-        <p style="color:var(--ink);font-size:1.05rem;line-height:1.7;margin:0 0 1rem">From there, his path took an unusual turn. Armed with a Bachelor of Science in Meteorology from St. Cloud State University, Jeff spent the next 15+ years as a broadcast meteorologist across six major television markets — Minneapolis, Omaha, Traverse City, Salt Lake City (KTVX ABC4), Tucson (Chief Meteorologist, KGUN 9), and Sacramento (KOVR/CBS) — and continued as a freelance meteorologist in the Salt Lake market through 2022. Live television taught him what an audience needs: clear narratives, plain language, and the ability to distill complex technical information into something a viewer cares about in under thirty seconds. Mass engagement, public speaking, and storytelling design became second nature.</p>
-
-        <p style="color:var(--ink);font-size:1.05rem;line-height:1.7;margin:0 0 1rem">Between broadcasting and his current role, Jeff spent several years as a sales and design engineer for a SaaS clinical research software company, where he learned the discipline of translating user needs into software features, scoping product requirements with stakeholders, and selling technical solutions to non-technical buyers. That experience would later prove foundational to the way Cirrus Cc was designed — built from the inside out, by someone who has sat on both sides of the demo.</p>
-
-        <p style="color:var(--ink);font-size:1.05rem;line-height:1.7;margin:0">In 2019, Jeff joined Sunrise Engineering and built the Public Involvement practice from a one-person specialty into a full team serving UDOT, municipal, and utility projects across Utah. Along the way, he worked on dozens of high-profile transportation and infrastructure communications efforts. Cirrus Cc is the natural product of that arc — software engineering instincts, SaaS product sensibility, broadcast-honed clarity, and a deep understanding of what PI teams actually do every day, built into one tool by someone who has lived the work.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ BETA CTA ═════════════════════════════════════════ -->
-<section class="cta-band" id="beta" aria-labelledby="cta-heading">
-  <p class="eyebrow">Beta</p>
-  <!-- ★ EDIT: CTA section headline and supporting copy -->
-  <h2 id="cta-heading" class="serif">Run the beta on a real project</h2>
-  <p>Cirrus Cc is in beta and open to PI teams who will use it on a live project. Beta teams shape the product and receive founding member pricing when we launch.</p>
-
-  <div class="cta-mailto-wrap">
-    <form class="hero-form beta-form" id="cta-form" data-source="Beta section" style="max-width:460px;margin:0 auto">
-      <input type="email" name="email" placeholder="your@email.com" required aria-label="Work email">
+    <form class="beta-form beta-apply" id="beta-form" data-source="Beta application">
+      <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Firm<input type="text" name="firm" autocomplete="organization" required></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <label>PI team size
+        <select name="team_size"><option value="">Choose…</option><option>1 person</option><option>2–3 people</option><option>4–6 people</option><option>7–10 people</option><option>More than 10</option></select>
+      </label>
+      <label>Your client on the project
+        <select name="client_type"><option value="">Choose…</option><option>State DOT</option><option>City</option><option>County</option><option>Utility or water district</option><option>Other public agency</option></select>
+      </label>
+      <label><span>Anything we should know <span class="opt">(optional)</span></span><textarea name="notes" rows="3"></textarea></label>
       <button type="submit" class="btn-primary">Apply for the beta</button>
+      <p class="beta-status cta-note" aria-live="polite">We reply within one business day.</p>
     </form>
-    <p class="cta-note beta-status" aria-live="polite">We reply within one business day.</p>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════════════════════════ -->
+<section class="section section-tight" id="faq" aria-labelledby="faq-heading" style="border-top:1px solid var(--rule)">
+  <div class="container">
+    <h2 id="faq-heading" class="serif sec-h">Before you apply</h2>
+    <div class="faq">
+      <div><h3>Does my client need an account?</h3><p>No. A private link opens one project with no sign-in. Clients with several projects can sign in with an email link.</p></div>
+      <div><h3>What can my client see?</h3><p>Progress, deliverables, commitments, issues and the reports you share. Internal notes, raw logs and property owner names never reach the portal.</p></div>
+      <div><h3>Do we replace our engagement platform?</h3><p>No. Cirrus Cc is your team's workspace and your client's window. It sits alongside the tools you use to reach the public.</p></div>
+      <div><h3>Does AI write our records?</h3><p>No. Every interaction is logged by a person on your team. AI drafts report prose from counts the app computes, and you review it.</p></div>
+    </div>
   </div>
 </section>
 
@@ -2056,7 +518,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   <div class="footer-inner">
     <p class="footer-left">© 2026 Cirrus Apps LLC. Cirrus Cc — Stakeholder Management is a product of Cirrus Apps LLC · <em>Consultant to client, in real time</em></p>
     <nav class="footer-right" aria-label="Footer links">
-      <a href="mailto:info@cirruscc.com">Contact</a>
+      <a href="about.html">About</a>
+      <a href="mailto:info@cirruscc.com">Contact: info@cirruscc.com</a>
       <a href="https://cirruscc.com">cirruscc.com</a>
       <a href="#">Privacy</a>
     </nav>
@@ -2122,73 +585,6 @@ var FORM_TO = 'info@cirruscc.com';
 })();
 </script>
 
-<!-- ── LIGHTBOX OVERLAY ─────────────────────────────────────── -->
-<div class="lb-overlay" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-  <button class="lb-close" id="lb-close" aria-label="Close preview">&#x2715;</button>
-  <img id="lb-img" src="" alt="">
-</div>
-
-<script>
-(function () {
-  /* ── LIGHTBOX ─────────────────────────────── */
-  var overlay = document.getElementById('lb');
-  var lbImg   = document.getElementById('lb-img');
-  var lbClose = document.getElementById('lb-close');
-
-  function lbOpen(src, alt) {
-    lbImg.src = src;
-    lbImg.alt = alt || '';
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    lbClose.focus();
-  }
-  function lbClose_fn() {
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-  }
-
-  document.querySelectorAll('.snap-trigger').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      var img = el.querySelector('img');
-      if (img) lbOpen(img.src, img.alt);
-    });
-  });
-  overlay.addEventListener('click', function (e) {
-    if (e.target === overlay || e.target === lbClose) lbClose_fn();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) lbClose_fn();
-  });
-
-  /* ── CAROUSEL ─────────────────────────────── */
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.snap-slide'));
-  var total  = slides.length;
-  var current = 0;
-
-  function goTo(n) {
-    slides[current].classList.remove('is-active');
-    current = (n + total) % total;
-    slides[current].classList.add('is-active');
-  }
-
-  // Wire up every prev/next button (each slide has its own pair)
-  document.querySelectorAll('.snap-prev').forEach(function (btn) {
-    btn.addEventListener('click', function () { goTo(current - 1); });
-  });
-  document.querySelectorAll('.snap-next').forEach(function (btn) {
-    btn.addEventListener('click', function () { goTo(current + 1); });
-  });
-
-  // Keyboard arrow navigation when carousel is in view
-  document.addEventListener('keydown', function (e) {
-    if (overlay.classList.contains('is-open')) return; // lightbox has focus
-    if (e.key === 'ArrowRight') goTo(current + 1);
-    if (e.key === 'ArrowLeft')  goTo(current - 1);
-  });
-})();
-</script>
 <script>
 /* ── FEATURE TABS ─────────────────────────────
    ARIA tabs: click, or arrow keys / Home / End on the tab row.
