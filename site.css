@@ -1233,6 +1233,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .beta-apply input:focus, .beta-apply select:focus, .beta-apply textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky); }
 .beta-apply button { justify-self: start; }
 .beta-apply .beta-status { margin: 0; text-align: left; }
+.beta-copy { margin-top: .6rem; font: inherit; font-size: .9rem; font-weight: 600; color: var(--cc-cirrus); background: #fff; border: 1.5px solid var(--cc-cirrus); border-radius: 6px; padding: .45rem .9rem; cursor: pointer; }
+.beta-copy:hover, .beta-copy:focus-visible { background: var(--cc-cirrus); color: #fff; }
 
 /* FAQ */
 .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin-top: 1.5rem; }
@@ -1272,3 +1274,4 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .hotline-call .who.es { color: #7fd0ef; }
 .hotline-note { font-size: 12px; color: #9fb1c3; margin-top: 1rem; }
 @media (max-width: 800px) { .hotline { grid-template-columns: 1fr; gap: 1.5rem; } }
+.beta-copy-note { margin-left: .6rem; }

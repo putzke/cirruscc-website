@@ -584,15 +584,54 @@ var FORM_TO = 'info@cirruscc.com';
     return out;
   }
   function label(k) { return k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' '); }
-  function viaEmail(data) {
+  function letter(data) {
     var body = Object.keys(data).map(function (k) { return label(k) + ': ' + data[k]; }).join('\n');
-    window.location.href = 'mailto:' + FORM_TO +
-      '?subject=' + encodeURIComponent('Cirrus Cc beta application' + (data.firm ? ' — ' + data.firm : '')) +
-      '&body=' + encodeURIComponent('I would like to apply for the Cirrus Cc beta.\n\n' + body);
+    return {
+      subject: 'Cirrus Cc beta application' + (data.firm ? ' — ' + data.firm : ''),
+      body: 'I would like to apply for the Cirrus Cc beta.\n\n' + body
+    };
   }
-  function done(form, msg) {
+  function viaEmail(data) {
+    var l = letter(data);
+    window.location.href = 'mailto:' + FORM_TO +
+      '?subject=' + encodeURIComponent(l.subject) + '&body=' + encodeURIComponent(l.body);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var good = false; try { good = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      good ? ok() : fail();
+    });
+  }
+  function done(form, msg, data) {
     var status = form.parentNode.querySelector('.beta-status');
-    if (status) status.textContent = msg;
+    if (!status) return;
+    status.textContent = msg;
+    if (!data) return;
+    /* For visitors whose email app did not open (webmail users):
+       copy the written-out application to paste into any email. */
+    var l = letter(data);
+    var text = 'To: ' + FORM_TO + '\nSubject: ' + l.subject + '\n\n' + l.body;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'beta-copy'; btn.textContent = 'Copy my application';
+    btn.addEventListener('click', function () {
+      copyText(text).then(function () {
+        btn.textContent = '✓ Copied';
+        note.textContent = ' Paste it into an email to ' + FORM_TO + '.';
+      }, function () {
+        btn.textContent = 'Copy did not work';
+        note.textContent = ' Please write to ' + FORM_TO + ' with your name, firm and team size.';
+      });
+    });
+    var note = document.createElement('span');
+    note.className = 'beta-copy-note';
+    status.appendChild(document.createElement('br'));
+    status.appendChild(btn);
+    status.appendChild(note);
   }
   document.querySelectorAll('form.beta-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -601,7 +640,7 @@ var FORM_TO = 'info@cirruscc.com';
       var btn = form.querySelector('button[type="submit"]');
       if (!FORM_ENDPOINT) {
         viaEmail(data);
-        done(form, 'Your email app should open with your application written out. Press Send to finish. If nothing opened, write to ' + FORM_TO + '.');
+        done(form, 'Your email app should open with your application written out. Press Send to finish. If nothing opened, copy it and paste it into an email to ' + FORM_TO + '.', data);
         return;
       }
       btn.disabled = true;
@@ -614,7 +653,7 @@ var FORM_TO = 'info@cirruscc.com';
         .catch(function () {
           btn.disabled = false;
           viaEmail(data);
-          done(form, 'We could not send that from the page, so your email app should open with it instead. Press Send to finish, or write to ' + FORM_TO + '.');
+          done(form, 'We could not send that from the page, so your email app should open with it instead. Press Send to finish, or copy it and paste it into an email to ' + FORM_TO + '.', data);
         });
     });
   });
