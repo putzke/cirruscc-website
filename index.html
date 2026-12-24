@@ -250,6 +250,27 @@
 </section>
 
 
+<!-- ══ THE REAL APP (screenshots on demo data; every name is made up) ══ -->
+<section class="section shots" id="real-app" aria-labelledby="shots-heading">
+  <div class="container">
+    <p class="eyebrow">The real app</p>
+    <h2 id="shots-heading" class="serif sec-h">See it working, not just described</h2>
+    <p class="sec-lede">These are screenshots of Cirrus Cc running on a demo project. Click any one to see it full size.</p>
+    <div class="shots-grid">
+      <figure class="shot shot--main"><a href="images/app/portal.jpg" data-full><img src="images/app/portal.jpg" alt="Client portal overview: project banner, latest PI report, a heads-up list of open issues and commitments, five summary figures and an 8-week engagement chart" loading="lazy" width="1440" height="1000"></a><figcaption>The client portal, as your agency client sees it</figcaption></figure>
+      <figure class="shot shot--phone"><a href="images/app/mobile.jpg" data-full><img src="images/app/mobile.jpg" alt="Mobile app Today screen with open issues, totals and recent interactions" loading="lazy" width="390" height="844"></a><figcaption>Logging from the field on a phone</figcaption></figure>
+      <figure class="shot"><a href="images/app/dashboard.jpg" data-full><img src="images/app/dashboard.jpg" alt="Team dashboard with open issues, recent interactions, project figures and active projects" loading="lazy" width="1440" height="900"></a><figcaption>Your team's dashboard</figcaption></figure>
+      <figure class="shot"><a href="images/app/interactions.jpg" data-full><img src="images/app/interactions.jpg" alt="Interaction log for one project, with channel, direction, subject and who logged each entry" loading="lazy" width="1440" height="900"></a><figcaption>Every stakeholder interaction, logged by a person</figcaption></figure>
+      <figure class="shot"><a href="images/app/report-editor.jpg" data-full><img src="images/app/report-editor.jpg" alt="PI report editor with sections on the left and a live preview of the report on the right" loading="lazy" width="1440" height="900"></a><figcaption>The PI report editor with its live preview</figcaption></figure>
+    </div>
+    <p class="shots-note">Demo data. All projects, agencies and people shown are made up.</p>
+  </div>
+  <dialog class="shot-view" id="shot-view" aria-label="Screenshot, full size">
+    <button type="button" class="shot-close" aria-label="Close">Close</button>
+    <img alt="">
+  </dialog>
+</section>
+
 <!-- ══ PROGRESS ON DEMAND ══════════════════════════════════════ -->
 <section class="section" id="real-time" aria-labelledby="rt-heading">
   <div class="container">
@@ -719,6 +740,25 @@ var FORM_TO = 'info@cirruscc.com';
 
   var fromHash = location.hash && document.querySelector('[aria-controls="' + location.hash.slice(1) + '"]');
   select(fromHash || tabs[0], false);
+})();
+</script>
+
+<script>
+/* ── SCREENSHOT VIEWER: click a screenshot to see it full size ── */
+(function () {
+  var dlg = document.getElementById('shot-view');
+  if (!dlg || typeof dlg.showModal !== 'function') return; /* old browsers just follow the link */
+  var img = dlg.querySelector('img');
+  document.querySelectorAll('.shots a[data-full]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = a.querySelector('img').alt;
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.shot-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 </body>
