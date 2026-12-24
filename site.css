@@ -882,11 +882,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   letter-spacing: 0.02em;
 }
 .brand-card-label {
-  font-size: 0.75rem;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--cc-sky, #35A6C9);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cc-cirrus, #1F7A9C);
   margin: 0 0 0.5rem;
 }
 .brand-card-body {
@@ -1368,4 +1368,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .shots-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .shot, .shot--main { grid-column: span 2; }
   .shot--phone { grid-column: span 1; grid-row: span 2; }
+}
+
+/* Gallery as a row of equal thumbnails (2026-12-24) */
+.shots-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1040px; }
+.shot, .shot--main, .shot--phone { grid-column: span 1; grid-row: auto; }
+.shot a { aspect-ratio: 16 / 10; border-radius: 10px; cursor: zoom-in; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.shot--phone img { object-position: center top; }
+.shot figcaption { font-size: 13px; font-weight: 500; color: var(--ink); }
+@media (max-width: 800px) {
+  .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shot, .shot--main, .shot--phone { grid-column: span 1; grid-row: auto; }
 }
